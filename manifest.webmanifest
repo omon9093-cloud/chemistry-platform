@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "الكيمياء التفاعلية",
+  "short_name": "الكيمياء",
+  "description": "منصة تعليمية مجانية للجميع — تعلّم، جرّب، اختبر نفسك. مبادرة تطوعية غير ربحية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f3fbfa",
+  "theme_color": "#e1f7f4",
+  "categories": ["education"],
+  "icons": [
+    {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "المختبر التفاعلي", "short_name": "المختبر", "url": "./index.html#/m2/chem/ch1/lab", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "الاختبار الإلكتروني", "short_name": "اختبار", "url": "./index.html#/m2/chem/ch1/quiz", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
