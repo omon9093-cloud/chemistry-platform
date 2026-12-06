@@ -1,0 +1,16 @@
+/* theme.css — الهوية البصرية المركزية: عدّل الألوان والخطوط من هنا فقط */
+:root{
+  --font:'Cairo','Segoe UI','Noto Naskh Arabic','Noto Sans Arabic',Tahoma,'DejaVu Sans',sans-serif;
+  --bg:#f5fafb; --bg2:#eaf4f6; --surface:#ffffff; --surface2:#f1f7f8; --text:#14262b; --muted:#587076; --line:#dbe8ea;
+  --c:#14b8a6; --c-dark:#0b7f7a; --c-soft:#e1f7f4; --c-grad:#b8f0e8;
+  --ok:#17a35a; --ok-soft:#e0f6ea; --bad:#e5484d; --bad-soft:#ffe9ea; --warn:#f59e0b;
+  --mark:#ffe94d; --mark-soft:rgba(255,233,77,.75);
+  --r:20px; --r-sm:12px; --shadow:0 8px 28px rgba(20,70,80,.09); --shadow-sm:0 2px 10px rgba(20,70,80,.07);
+  --fs:1;
+}
+[data-theme=dark]{
+  --bg:#0e1a1d; --bg2:#122327; --surface:#172a2e; --surface2:#1c3338; --text:#e7f2f3; --muted:#9fb8bd; --line:#2b454b;
+  --c-soft:color-mix(in srgb,var(--c) 20%,#172a2e); --c-grad:color-mix(in srgb,var(--c) 35%,#172a2e);
+  --ok-soft:#173a29; --bad-soft:#40201f; --mark:#c9a800; --mark-soft:rgba(201,168,0,.55);
+  --shadow:0 8px 28px rgba(0,0,0,.4); --shadow-sm:0 2px 10px rgba(0,0,0,.3);
+}
