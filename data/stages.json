@@ -1,0 +1,147 @@
+{
+ "stages": [
+  {
+   "id": "m1",
+   "name": "الصف الأول المتوسط",
+   "short": "الأول المتوسط",
+   "status": "soon"
+  },
+  {
+   "id": "m2",
+   "name": "الصف الثاني المتوسط",
+   "short": "الثاني المتوسط",
+   "status": "active",
+   "subjects": [
+    {
+     "id": "chem",
+     "name": "الكيمياء",
+     "book": "كتاب الكيمياء للصف الثاني المتوسط — الطبعة السابعة 2025 (وزارة التربية، جمهورية العراق)",
+     "units": [
+      {
+       "n": 1,
+       "name": "العناصر والمركبات"
+      },
+      {
+       "n": 2,
+       "name": "التفاعلات الكيميائية والمحاليل"
+      },
+      {
+       "n": 3,
+       "name": "الحوامض والقواعد والأملاح"
+      }
+     ],
+     "chapters": [
+      {
+       "id": "ch1",
+       "num": 1,
+       "unit": 1,
+       "name": "العناصر والترابط الكيميائي",
+       "pages": [
+        5,
+        22
+       ],
+       "theme": "teal",
+       "icon": "atom",
+       "status": "ready",
+       "path": "data/m2/chem/ch1/"
+      },
+      {
+       "id": "ch2",
+       "num": 2,
+       "unit": 1,
+       "name": "المركبات الكيميائية",
+       "pages": [
+        23,
+        34
+       ],
+       "theme": "violet",
+       "icon": "molecule",
+       "status": "ready",
+       "path": "data/m2/chem/ch2/"
+      },
+      {
+       "id": "ch3",
+       "num": 3,
+       "unit": 2,
+       "name": "الصيغ والتفاعلات الكيميائية",
+       "pages": [
+        35,
+        54
+       ],
+       "theme": "orange",
+       "icon": "flask",
+       "status": "ready",
+       "path": "data/m2/chem/ch3/"
+      },
+      {
+       "id": "ch4",
+       "num": 4,
+       "unit": 2,
+       "name": "المحاليل",
+       "pages": [
+        55,
+        68
+       ],
+       "theme": "blue",
+       "icon": "beaker",
+       "status": "ready",
+       "path": "data/m2/chem/ch4/"
+      },
+      {
+       "id": "ch5",
+       "num": 5,
+       "unit": 3,
+       "name": "الحوامض والقواعد",
+       "pages": [
+        69,
+        81
+       ],
+       "theme": "coral",
+       "icon": "ph",
+       "status": "ready",
+       "path": "data/m2/chem/ch5/"
+      },
+      {
+       "id": "ch6",
+       "num": 6,
+       "unit": 3,
+       "name": "الدلائل الكيميائية والأملاح",
+       "pages": [
+        82,
+        96
+       ],
+       "theme": "green",
+       "icon": "crystal",
+       "status": "ready",
+       "path": "data/m2/chem/ch6/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "name": "الصف الثالث المتوسط",
+   "short": "الثالث المتوسط",
+   "status": "soon"
+  },
+  {
+   "id": "s4",
+   "name": "الصف الرابع العلمي",
+   "short": "الرابع العلمي",
+   "status": "soon"
+  },
+  {
+   "id": "s5",
+   "name": "الصف الخامس العلمي",
+   "short": "الخامس العلمي",
+   "status": "soon"
+  },
+  {
+   "id": "s6",
+   "name": "الصف السادس العلمي",
+   "short": "السادس العلمي",
+   "status": "soon"
+  }
+ ]
+}
