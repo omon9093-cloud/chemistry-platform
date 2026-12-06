@@ -14,12 +14,12 @@
   "theme_color": "#e1f7f4",
   "categories": ["education"],
   "icons": [
-    {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "assets/icons/chem-icon-192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icons/chem-icon-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icons/chem-icon-maskable-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
-    {"name": "المختبر التفاعلي", "short_name": "المختبر", "url": "./index.html#/m2/chem/ch1/lab", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]},
-    {"name": "الاختبار الإلكتروني", "short_name": "اختبار", "url": "./index.html#/m2/chem/ch1/quiz", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192"}]}
+    {"name": "المختبر التفاعلي", "short_name": "المختبر", "url": "./index.html#/m2/chem/ch1/lab", "icons": [{"src": "assets/icons/chem-icon-192.png?v=2", "sizes": "192x192"}]},
+    {"name": "الاختبار الإلكتروني", "short_name": "اختبار", "url": "./index.html#/m2/chem/ch1/quiz", "icons": [{"src": "assets/icons/chem-icon-192.png?v=2", "sizes": "192x192"}]}
   ]
 }

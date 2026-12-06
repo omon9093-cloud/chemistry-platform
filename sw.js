@@ -1,12 +1,16 @@
 /* sw.js — Service Worker لمنصة «الكيمياء التفاعلية».
    - يخزّن التطبيق كله مسبقاً (الصفحات والبيانات والمختبر) للعمل دون إنترنت.
    - عند توفر الإنترنت: يجلب النسخة الأحدث أولاً (network-first) ويحدّث المخزن، فيتجدد المحتوى تلقائياً.
+   - نطاقه ومخازنه خاصة بمسار المستودع فقط (لا يتداخل مع موقع آخر على حساب GitHub نفسه).
    - لا يتدخل في طلبات Supabase (العدّاد) ولا في أي موقع آخر عدا الخطوط.
    - تقدم الطالب في LocalStorage ولا يمسّه التحديث. المسارات نسبية فيعمل على GitHub Pages. */
 importScripts('precache-list.js');
 const APP=self.APP_VERSION||'dev';
-const CORE_CACHE='chem-core-'+APP, PDF_CACHE='chem-pdf-v1', FONT_CACHE='chem-fonts-v1';
 const scope=self.registration.scope;
+/* أسماء المخازن خاصة بمسار هذه المنصة (مثل /chemistry-platform/) فلا تتداخل مع أي موقع آخر على النطاق نفسه */
+const NS='chemplat:'+new URL(scope).pathname.replace(/^\/|\/$/g,'').replace(/\//g,'_')+':';
+const CORE_CACHE=NS+'core-'+APP, PDF_CACHE=NS+'pdf-v1', FONT_CACHE=NS+'fonts-v1';
+const inScope=u=>u.startsWith(scope);
 const abs=p=>new URL(p,scope).href;
 const norm=u=>{ const x=new URL(u); x.search=''; x.hash=''; return x.href; };          // نتجاهل ?v=... عند المطابقة
 const post=async m=>{ for(const c of await self.clients.matchAll({includeUncontrolled:true})) c.postMessage(m); };
@@ -20,7 +24,8 @@ self.addEventListener('install',e=>{
 });
 self.addEventListener('activate',e=>{
   e.waitUntil((async()=>{
-    for(const k of await caches.keys()) if(k.startsWith('chem-core-')&&k!==CORE_CACHE) await caches.delete(k);
+    for(const k of await caches.keys()){                                                                // نحذف مخازن هذه المنصة القديمة فقط، ولا نلمس مخازن غيرها
+      if((k.startsWith(NS+'core-')&&k!==CORE_CACHE)||k.startsWith('chem-core-')||k==='chem-pdf-v1'||k==='chem-fonts-v1') await caches.delete(k); }
     await self.clients.claim(); post({type:'SW_ACTIVE',version:APP});
   })());
 });
@@ -38,6 +43,7 @@ self.addEventListener('fetch',e=>{
   const req=e.request; if(req.method!=='GET') return;
   const url=new URL(req.url);
   if(url.origin===location.origin){
+    if(!inScope(req.url)) return;                                                                  // خارج مسار المنصة: لا نتدخل
     if(url.pathname.endsWith('/sw.js')||url.pathname.endsWith('/precache-list.js')) return;      // دائماً من الشبكة
     if(url.pathname.endsWith('.pdf')){                                                           // PDF: من المخزن إن وُجد وإلا الشبكة ثم نحفظه
       e.respondWith((async()=>{ const c=await caches.open(PDF_CACHE), m=await c.match(norm(req.url)); if(m) return m;
