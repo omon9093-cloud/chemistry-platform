@@ -17,7 +17,7 @@ const today=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMon
 function seen(){ try{ const o=JSON.parse(localStorage.getItem(SEEN_KEY)||'{}'); return o.d===today()?o:{d:today(),s:[]}; }catch(_){ return {d:today(),s:[]}; } }
 async function rpc(fn,body){
   const c=cfg(), ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),8000);
-  try{ const r=await fetch(c.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',signal:ctl.signal,keepalive:true,headers:{'Content-Type':'application/json',apikey:c.anonKey,Authorization:'Bearer '+c.anonKey},body:JSON.stringify(body||{})});
+  try{ const r=await fetch(c.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',signal:ctl.signal,keepalive:true,headers:Object.assign({'Content-Type':'application/json',apikey:c.anonKey},/^eyJ/.test(c.anonKey)?{Authorization:'Bearer '+c.anonKey}:{}),body:JSON.stringify(body||{})});
     if(!r.ok) throw new Error('HTTP '+r.status); return await r.json(); } finally{ clearTimeout(t); } }
 
 /* تحويل مسار الصفحة إلى اسم قسم (مرحلة/مادة/فصل) — يعمل تلقائياً لأي مرحلة أو فصل مستقبلي */

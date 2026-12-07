@@ -2,7 +2,7 @@
    لا يحتوي أي محتوى علمي. */
 (function(){
 'use strict';
-const C = window.Chem = {cfg:null, stages:null, cache:{}, labScenes:{}, ver:'2.0.0'};
+const C = window.Chem = {cfg:null, stages:null, cache:{}, labScenes:{}, ver:'3.0.0'};
 
 /* ---------- تحميل البيانات: fetch على الخادم، وملف .js مرافق عند فتح الملفات مباشرة (file://) ---------- */
 C.load = async function(path){
@@ -94,6 +94,8 @@ const I={
  dict:'<path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2zM9 8h6M9 12h6"/>',
  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+ ptable:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M8 4v16M13 4v16M18 4v16"/>',
+ reaction:'<path d="M3 9h11"/><path d="M11 5l4 4-4 4"/><path d="M21 15H10"/><path d="M13 11l-4 4 4 4"/>',
  pdf:'<path d="M6 2h8l5 5v15H6zM14 2v5h5"/><path d="M8.5 17v-4h1.5a1.2 1.2 0 0 1 0 2.4H8.5M13 17v-4h1a2 2 0 0 1 0 4zM18 13h-2v4"/>'
 };
 C.icon=(n,s=22)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||''}</svg>`;

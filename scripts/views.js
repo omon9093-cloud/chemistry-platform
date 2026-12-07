@@ -35,13 +35,15 @@ const miniBar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
 const chapCrumbs=(ctx,extra)=>`<a href="#/">الرئيسية</a>›<a href="${href(ctx.stage,ctx.subj)}">${ctx.stageObj.short} — ${ctx.subjObj.name}</a>›<a href="${chapHref(ctx)}">الفصل ${C.ar(ctx.chap.num)}</a>${extra?'›'+extra:''}`;
 
 /* ---------- الرئيسية ---------- */
+const readyTxt=s=>{ const t=s.subjects[0].chapters, r=t.filter(c=>c.status==='ready').length; return r===t.length?C.ar(t.length)+' فصول':(r===1?'الفصل الأول جاهز':C.ar(r)+' فصول جاهزة')+' من '+C.ar(t.length); };
+const multi=()=>C.stages.stages.filter(s=>s.subjects).length>1;
 V.home=function(){
   const d=C.store.get(), last=d.last;
   const stats=gStats();
   C.setTheme(null);
   const orbit=`<svg class="orbit" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke="#14b8a6" stroke-width="1.6" opacity=".7"><ellipse rx="52" ry="19"/><ellipse rx="52" ry="19" transform="rotate(60)"/><ellipse rx="52" ry="19" transform="rotate(120)"/></g><circle r="7" fill="#fb923c"/><g><circle cx="52" r="5" fill="#3b82f6"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/></circle><circle cx="52" r="4.5" fill="#ec4899" transform="rotate(60)"><animateTransform attributeName="transform" type="rotate" from="60" to="420" dur="9s" repeatCount="indefinite"/></circle></g></svg>`;
   const stages=C.stages.stages.map(s=>s.status==='active'
-    ?`<a class="stage active" href="${href(s.id)}"><span style="color:var(--c-dark)">${C.icon('atom',28)}</span><b>${s.name}</b><span class="st">متاح الآن — ${C.ar(s.subjects[0].chapters.length)} فصول</span></a>`
+    ?`<a class="stage active" href="${href(s.id)}"><span style="color:var(--c-dark)">${C.icon('atom',28)}</span><b>${s.name}</b><span class="st">متاح الآن — ${readyTxt(s)}</span></a>`
     :`<div class="stage soon"><span class="muted">${C.icon('lock',26)}</span><b>${s.name}</b><span class="st">قريباً</span></div>`).join('');
   page({title:C.cfg.name,body:`
     <div class="hero">${orbit}<div style="padding-inline-start:0"><h1>${C.cfg.name}</h1><div class="tag">${C.cfg.tagline}</div>${C.cfg.badge?`<div class="free-badge">${C.icon('heart',16)} ${C.esc(C.cfg.badge)}</div>`:''}
@@ -61,6 +63,8 @@ function gStats(){ const d=C.store.get(); return {topics:Object.keys(d.done).fil
 V.about=function(){ C.setTheme(null); page({title:(C.cfg.about&&C.cfg.about.title)||'عن المنصة',back:'#/',crumbs:'<a href="#/">الرئيسية</a>›'+C.esc((C.cfg.about&&C.cfg.about.title)||''),body:C.footer.about()}); };
 
 /* ---------- فصول المادة ---------- */
+const bookBtn=ctx=>{ const f=ctx.subjObj.bookFile; if(!f) return ''; const dl=C.cfg.books&&C.cfg.books.allowDownload;
+  return `<div class="card ebook"><span class="grow"><b>${C.icon('book',20)} الكتاب المقرر (PDF)</b><small class="muted" style="display:block">اقرأ كتاب ${ctx.stageObj.name} من وزارة التربية داخل المنصة.</small></span><a class="btn small" href="${f}" target="_blank" rel="noopener">${C.icon('eye',16)} قراءة الكتاب</a>${dl?`<a class="btn small ghost" href="${f}" download>${C.icon('download',16)} تحميل</a>`:''}</div>`; };
 V.subject=function(stageId,subjId){
   const ctx=C.ctx(stageId,subjId); if(!ctx) return V.notfound(); C.setTheme(null);
   const subs=ctx.stageObj.subjects.length>1?`<div class="tabs">${ctx.stageObj.subjects.map(s=>`<a class="tab ${s.id===subjId?'on':''}" href="${href(stageId,s.id)}">${s.name}</a>`).join('')}</div>`:'';
@@ -71,7 +75,7 @@ V.subject=function(stageId,subjId){
     return `<${tag} class="book ${ready?'ready':'soon'}" style="${st}"><span class="cover"><span class="spine"></span><span class="bk-num">${C.ar(ch.num)}</span><span class="bk-ic">${C.icon(ch.icon,44)}</span><span class="bk-bot">${ready?`<span class="bk-ring" style="--p:${p}"><i>${C.ar(p)}٪</i></span>`:`<span class="bk-soon">قريباً</span>`}</span></span><span class="bk-name">${C.esc(ch.name)}</span></${ready?'a':'div'}>`;
   }).join('');
   page({title:ctx.subjObj.name+' — '+ctx.stageObj.short,back:'#/',crumbs:`<a href="#/">الرئيسية</a>›${ctx.stageObj.short}`,wide:true,
-    body:`${subs}<p class="muted" style="margin-top:0">${C.esc(ctx.subjObj.book)}</p><div class="shelf">${cards}</div>`});
+    body:`${subs}<p class="muted" style="margin-top:0">${C.esc(ctx.subjObj.book)}</p><div class="shelf${ctx.subjObj.chapters.length===4?' two':''}">${cards}</div>${bookBtn(ctx)}`});
 };
 
 /* ---------- مركز الفصل ---------- */
@@ -114,7 +118,7 @@ V.learn=async function(stageId,subjId,chapId,topicId){
 function topicView(ctx,b,tid){
   const all=b.lessons.flatMap(l=>l.topics), idx=all.findIndex(t=>t.id===tid); if(idx<0) return V.notfound();
   const t=all[idx], d=C.store.get(), key=pre(ctx)+'t:'+tid;
-  d.last={href:chapHref(ctx,'learn',tid),title:'الفصل '+C.ar(ctx.chap.num)+' — '+t.title}; C.store.save();
+  d.last={href:chapHref(ctx,'learn',tid),title:(multi()?ctx.stageObj.short+' — ':'')+'الفصل '+C.ar(ctx.chap.num)+' — '+t.title}; C.store.save();
   const prev=all[idx-1], next=all[idx+1];
   page({title:t.title,back:chapHref(ctx,'learn'),crumbs:chapCrumbs(ctx,`<a href="${chapHref(ctx,'learn')}">الشرح</a>`),
     actions:`<button class="iconbtn ${d.fav[key]?'on':''}" id="fav" aria-label="مفضلة">${C.icon(d.fav[key]?'starf':'star',22)}</button><button class="iconbtn" id="prt" aria-label="طباعة">${C.icon('print',22)}</button>`,
@@ -124,7 +128,7 @@ function topicView(ctx,b,tid){
   bindBlocks();
   $('#dn').onclick=()=>{ const dd=C.store.get(); dd.done[key]=!dd.done[key]; C.store.save(); C.saveMeta(ctx,C.chapProgress(ctx,b));
     $('#dn span').textContent=dd.done[key]?'تم إكمال الموضوع ✓':'أنهيتُ دراسة هذا الموضوع'; $('#dn').classList.toggle('soft',!!dd.done[key]); if(dd.done[key]){ C.toast(C.pick(C.cfg.encouragement.lesson),'ok'); C.sfx('ok'); } };
-  $('#fav').onclick=function(){ const dd=C.store.get(); if(dd.fav[key]) delete dd.fav[key]; else dd.fav[key]={title:t.title,chap:ctx.chap.name,href:chapHref(ctx,'learn',tid)}; C.store.save(); this.classList.toggle('on',!!dd.fav[key]); this.innerHTML=C.icon(dd.fav[key]?'starf':'star',22); C.toast(dd.fav[key]?'أُضيف إلى المفضلة':'أُزيل من المفضلة'); };
+  $('#fav').onclick=function(){ const dd=C.store.get(); if(dd.fav[key]) delete dd.fav[key]; else dd.fav[key]={title:t.title,chap:(multi()?ctx.stageObj.short+' — ':'')+ctx.chap.name,href:chapHref(ctx,'learn',tid)}; C.store.save(); this.classList.toggle('on',!!dd.fav[key]); this.innerHTML=C.icon(dd.fav[key]?'starf':'star',22); C.toast(dd.fav[key]?'أُضيف إلى المفضلة':'أُزيل من المفضلة'); };
   $('#prt').onclick=()=>window.print();
 }
 
@@ -174,11 +178,11 @@ V.qa=async function(stageId,subjId,chapId){
   const ctx=C.ctx(stageId,subjId,chapId); if(!ctx||!ctx.chap) return V.notfound(); C.setTheme(ctx.chap); const b=await C.bundle(ctx);
   const grp=g=>`<div class="bgroup" style="margin-bottom:22px"><h3><span>${g.title}</span><span class="pagebadge">ص ${C.ar(g.pages)}</span></h3>${g.note?`<p class="muted" style="font-size:.88em">${C.t(g.note)}</p>`:''}
     ${g.items.map(it=>`<div class="bq"><div><span class="qn">${C.t(it.n)}</span><span style="font-weight:800">${C.t(it.q)}</span></div>${it.fig?`<div class="figure" style="margin-top:8px">${C.fig.make(it.fig)}</div>`:''}
-    ${(it.parts||[]).map(p=>`<div class="sub"><span class="qtxt">${C.t(p.n)} ${C.t(p.q)}</span>${p.fig?`<div class="figure" style="margin-top:6px">${C.fig.make(p.fig)}</div>`:''}<br><button class="btn soft small toggle" data-tg>${C.icon('eye',16)} أظهر الإجابة</button><div class="ans hidden">${C.t(p.a)}${p.fig2?`<div class="figure" style="margin-top:6px;background:transparent">${C.fig.make(p.fig2)}</div>`:''}${p.src?`<div class="muted" style="font-size:.8em;margin-top:4px">${C.t(p.src)}</div>`:''}</div></div>`).join('')}
+    ${(it.parts||[]).map(p=>`<div class="sub"><span class="qtxt">${C.t(p.n)} ${C.t(p.q)}</span>${p.fig?`<div class="figure" style="margin-top:6px">${C.fig.make(p.fig)}</div>`:''}<br><button class="btn soft small toggle" data-tg>${C.icon('eye',16)} أظهر الإجابة</button><div class="ans hidden">${C.t(p.a)}${p.fig2?`<div class="figure" style="margin-top:6px;background:transparent">${C.fig.make(p.fig2)}</div>`:''}${p.note?`<div class="box note"><span class="tag">توضيح المصدر</span>${C.t(p.note)}</div>`:''}${p.src?`<div class="muted" style="font-size:.8em;margin-top:4px">${C.t(p.src)}</div>`:''}</div></div>`).join('')}
     ${it.note&&!it.a?`<button class="btn soft small toggle" data-tg style="margin-top:8px">${C.icon('eye',16)} أظهر الإجابة</button><div class="ans hidden">${C.t(it.note)}</div>`:''}
-    ${it.a?`<button class="btn soft small toggle" data-tg style="margin-top:8px">${C.icon('eye',16)} أظهر الإجابة</button><div class="ans hidden">${C.t(it.a)}${it.fig2?`<div class="figure" style="margin-top:6px;background:transparent">${C.fig.make(it.fig2)}</div>`:''}${it.src?`<div class="muted" style="font-size:.8em;margin-top:4px">${C.t(it.src)}</div>`:''}</div>`:''}</div>`).join('')}</div>`;
+    ${it.a?`<button class="btn soft small toggle" data-tg style="margin-top:8px">${C.icon('eye',16)} أظهر الإجابة</button><div class="ans hidden">${C.t(it.a)}${it.fig2?`<div class="figure" style="margin-top:6px;background:transparent">${C.fig.make(it.fig2)}</div>`:''}${it.note?`<div class="box note"><span class="tag">توضيح المصدر</span>${C.t(it.note)}</div>`:''}${it.src?`<div class="muted" style="font-size:.8em;margin-top:4px">${C.t(it.src)}</div>`:''}</div>`:''}</div>`).join('')}</div>`;
   page({title:'حل أسئلة الكتاب',back:chapHref(ctx),crumbs:chapCrumbs(ctx,'حل الأسئلة'),body:`${learnTabs(ctx,'qa')}
-    <div class="card row" style="margin-bottom:14px;flex-wrap:wrap"><span class="grow muted">أسئلة الكتاب بترقيمها الأصلي وإجاباتها النموذجية المستخرجة من الكتاب.</span><button class="btn small ghost" id="sh">إظهار كل الإجابات</button><button class="btn small gray" id="hd">إخفاء الكل</button></div>${b.bookq.map(grp).join('')}`});
+    <div class="card row" style="margin-bottom:14px;flex-wrap:wrap"><span class="grow muted">أسئلة الكتاب بترقيمها الأصلي وإجاباتها المستندة إلى الكتاب، مع تمييز الاستنتاجات والتنبيهات.</span><button class="btn small ghost" id="sh">إظهار كل الإجابات</button><button class="btn small gray" id="hd">إخفاء الكل</button></div>${b.bookq.map(grp).join('')}`});
   bindBlocks();
   $('#sh').onclick=()=>$$('.ans.hidden').forEach(a=>{ a.classList.remove('hidden'); });
   $('#hd').onclick=()=>$$('.bq .ans').forEach(a=>a.classList.add('hidden'));
@@ -212,7 +216,7 @@ function paper(m,ctx,key){
     if(key) x+=`<div class="pkey"><b>الإجابة:</b> ${C.t(p.ans||'')}${p.mk?` <i>(${C.t(p.mk)})</i>`:''}</div>`;
     else if(p.lines) x+=`<div class="plines">${'<i></i>'.repeat(p.lines)}</div>`; else if(p.box) x+=`<div class="pbox" style="height:${p.box}mm"></div>`;
     return x; };
-  return `<div class="paper"><div class="ph"><div class="h1">${key?'الإجابات النموذجية وتوزيع الدرجات — ':''}امتحان مادة الكيمياء</div><div class="h2">الصف الثاني المتوسط — الفصل الأول: ${ctx.chap.name} — ${m.title}</div>
+  return `<div class="paper"><div class="ph"><div class="h1">${key?'الإجابات النموذجية وتوزيع الدرجات — ':''}امتحان مادة الكيمياء</div><div class="h2">${ctx.stageObj.name} — الفصل ${C.ar(ctx.chap.num)}: ${ctx.chap.name} — ${m.title}</div>
     <div class="h3"><span>الزمن: ${m.time}</span><span>الدرجة الكلية: ${C.ar(m.total)}</span></div></div>
     ${key?'':`<div class="pf"><span>اسم الطالب: ..........................................</span><span>الصف والشعبة: ................</span><span>التاريخ: ................</span><span class="sc">الدرجة: ........ / ${C.ar(m.total)}</span></div><div class="pnote">ملاحظة: أجب عن جميع الأسئلة الآتية.</div>`}
     ${m.questions.map((q,qi)=>`<div class="pq"><div class="pqh"><b>السؤال ${['الأول','الثاني','الثالث','الرابع','الخامس'][qi]}: ${C.t(q.title)}</b><span>(${C.ar(q.parts.reduce((a,p)=>a+p.m,0))} درجة)</span></div>${q.parts.map((p,pi)=>part(p,qi,pi)).join('')}</div>`).join('')}
@@ -252,7 +256,7 @@ V.lab=async function(stageId,subjId,chapId,labId){
 async function buildIndex(){
   if(C._idx) return C._idx; const idx=[];
   for(const st of C.stages.stages) for(const sj of st.subjects||[]) for(const ch of sj.chapters){ if(ch.status!=='ready') continue;
-    const ctx={stage:st.id,subj:sj.id,chap:ch,stageObj:st,subjObj:sj}; const b=await C.bundle(ctx), ref=`الفصل ${C.ar(ch.num)}`;
+    const ctx={stage:st.id,subj:sj.id,chap:ch,stageObj:st,subjObj:sj}; const b=await C.bundle(ctx), ref=(multi()?st.short+' — ':'')+`الفصل ${C.ar(ch.num)}`;
     b.lessons.forEach(l=>l.topics.forEach(t=>idx.push({k:'موضوع',t:t.title,x:t.blocks.map(x=>[x.x,x.q,x.a,x.term,x.title].filter(Boolean).join(' ')).join(' '),h:chapHref(ctx,'learn',t.id),ref})));
     b.glossary.forEach(g=>idx.push({k:'مصطلح',t:g.ar+(g.en?' — '+g.en:''),x:g.def,h:chapHref(ctx,'gloss'),ref}));
     b.bookq.forEach(g=>g.items.forEach(it=>idx.push({k:'سؤال الكتاب',t:C.plain(it.n+' '+it.q),x:(it.parts||[]).map(p=>p.q+' '+p.a).join(' ')+(it.a||''),h:chapHref(ctx,'qa'),ref})));
@@ -273,7 +277,7 @@ V.favs=function(){ C.setTheme(null); const f=Object.values(C.store.get().fav);
   page({title:'المفضلة',body:f.length?`<div class="toplist">${f.map(x=>`<a class="topic" href="${x.href}"><span style="color:#f59e0b">${C.icon('starf',22)}</span><span class="grow"><b>${x.title}</b><small>${x.chap}</small></span></a>`).join('')}</div>`:`<div class="card center muted">${C.icon('star',40)}<p>لم تضف مواضيع إلى المفضلة بعد.<br>اضغط النجمة في أعلى أي موضوع.</p></div>`}); };
 V.stats=async function(){ C.setTheme(null); const d=C.store.get(), s=gStats(); const rows=[];
   for(const st of C.stages.stages) for(const sj of st.subjects||[]) for(const ch of sj.chapters){ if(ch.status!=='ready') continue; const ctx={stage:st.id,subj:sj.id,chap:ch}; const b=await C.bundle(ctx), p=C.chapProgress(ctx,b), h=d.quiz[pre(ctx)+'quiz']||[];
-    rows.push(`<div class="card" style="margin-bottom:12px"><b>الفصل ${C.ar(ch.num)}: ${ch.name}</b>${miniBar(p.pct)}<div class="muted" style="font-size:.85em">${C.ar(p.done)} من ${C.ar(p.total)} إنجازات — ${C.ar(p.pct)}٪</div>
+    rows.push(`<div class="card" style="margin-bottom:12px"><b>${multi()?st.short+' — ':''}الفصل ${C.ar(ch.num)}: ${ch.name}</b>${miniBar(p.pct)}<div class="muted" style="font-size:.85em">${C.ar(p.done)} من ${C.ar(p.total)} إنجازات — ${C.ar(p.pct)}٪</div>
       ${h.length?`<div class="hist"><b class="muted">نتائج الاختبارات</b>${h.slice(-6).reverse().map(r=>`<div><span>${new Date(r.t).toLocaleDateString('ar-IQ')}</span><span>${C.ar(r.score)}٪ (${C.ar(r.c)}/${C.ar(r.n)})</span></div>`).join('')}</div>`:'<div class="muted" style="font-size:.85em;margin-top:6px">لم تُجرِ اختباراً بعد.</div>'}</div>`); }
   const all=Object.values(d.quiz).flat(); const avg=all.length?Math.round(all.reduce((a,r)=>a+r.score,0)/all.length):0, best=all.length?Math.max(...all.map(r=>r.score)):0;
   page({title:'إحصائياتي',body:`<div class="stats3"><div class="stat"><b>${C.ar(s.topics)}</b><span>مواضيع مكتملة</span></div><div class="stat"><b>${C.ar(avg)}٪</b><span>متوسط الاختبارات</span></div><div class="stat"><b>${C.ar(best)}٪</b><span>أفضل نتيجة</span></div></div><div class="sec-title">${C.icon('chart',22)} الفصول</div>${rows.join('')}`}); };

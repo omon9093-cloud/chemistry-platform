@@ -265,7 +265,143 @@ F.seesaw=function(){
   return SV(640,170,'<rect x="3" y="3" width="634" height="164" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>'+one(120,'a','محلول حامضي','H⁺ أكثر من OH⁻')+one(320,'b','محلول قاعدي','OH⁻ أكثر من H⁺')+one(520,'n','محلول متعادل','H⁺ = OH⁻'),'ميزان يوضح الحامضي والقاعدي والمتعادل');
 };
 
+
+/* ===== رسوم الصف الأول المتوسط — الفصل الأول: خواص المادة ===== */
+const BG=(w,h)=>`<rect x="3" y="3" width="${w-6}" height="${h-6}" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>`;
+const circ=(x,y,r,c,s)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${s||''}/>`;
+const arrowD=(x1,y1,x2,y2,c,w)=>{ const a=Math.atan2(y2-y1,x2-x1), l=7; return `<path d="M${x1} ${y1}L${x2} ${y2}M${x2} ${y2}l${-l*Math.cos(a-.5)} ${-l*Math.sin(a-.5)}M${x2} ${y2}l${-l*Math.cos(a+.5)} ${-l*Math.sin(a+.5)}" stroke="${c||'#ef4444'}" stroke-width="${w||2.2}" fill="none" stroke-linecap="round"/>`; };
+F.states=function(){
+  const box=(x,lab,sub,inner)=>`<rect x="${x}" y="14" width="196" height="132" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2.5"/>${inner}`+TX(x+98,168,lab,'font-size="15" font-weight="800" fill="#0f172a"')+TX(x+98,186,sub,'font-size="11" fill="#475569"');
+  let solid='',liquid='',gas='';
+  for(let r=0;r<5;r++) for(let c=0;c<7;c++) solid+=circ(30+c*22+(r%2?1:-1)*1.5,34+r*22+(c%2?1:-1)*1.5,8,'#3b82f6');
+  const L=[[26,58],[52,86],[82,66],[110,94],[140,70],[166,92],[40,112],[70,126],[100,118],[128,128],[158,118],[184,110],[24,86],[96,76]];
+  L.forEach(p=>{ liquid+=circ(214+p[0]+0,14+p[1]-12,8,'#06b6d4'); });
+  const G=[[36,40],[104,32],[170,56],[60,86],[130,98],[176,120],[28,122],[90,122]];
+  G.forEach((p,i)=>{ gas+=circ(418+p[0],14+p[1]-10,7,'#f97316')+arrowD(418+p[0],14+p[1]-10,418+p[0]+(i%2?18:-16),14+p[1]-10+(i%3?-14:12),'#ef4444',1.6); });
+  return SV(640,196,BG(640,196)+box(14,'الحالة الصلبة','اهتزاز حول مواضع ثابتة',solid)+box(222,'الحالة السائلة','اهتزاز + انتقال + دوران',liquid)+box(430,'الحالة الغازية','حركة عشوائية في كل الاتجاهات',gas),'جزيئات المادة في الحالات الثلاث: متراصة في الصلبة، أبعد قليلاً في السائلة، متباعدة جداً في الغازية');
+};
+F.motions=function(){
+  const box=(x,lab,inner)=>`<rect x="${x}" y="12" width="148" height="108" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>${inner}`+TX(x+74,142,lab,'font-size="13" font-weight="800" fill="#0f172a"');
+  const vib=circ(84,66,13,'#3b82f6')+`<path d="M58 66h-10M110 66h10M84 40v-10M84 92v10" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>`+`<path d="M52 56l-6 -4M52 76l-6 4M116 56l6 -4M116 76l6 4" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>`;
+  const tr=circ(204,66,13,'#06b6d4')+circ(240,66,13,'#06b6d4','fill-opacity=".35"')+arrowD(224,66,262,66,'#ef4444',2.6)+arrowD(224,92,240,102,'#ef4444',2);
+  const ro=circ(352,66,15,'#a855f7')+circ(352,57,4,'#fff')+`<path d="M330 44a28 28 0 0 1 44 0" stroke="#ef4444" stroke-width="2.6" fill="none"/>`+arrowD(372,40,378,48,'#ef4444',2.4)+`<path d="M374 88a28 28 0 0 1 -44 0" stroke="#ef4444" stroke-width="2.6" fill="none"/>`+arrowD(332,90,326,82,'#ef4444',2.4);
+  const ra=circ(500,66,11,'#f97316')+[0,50,110,160,215,270,320].map(a=>{const r=a*Math.PI/180; return arrowD(500+16*Math.cos(r),66+16*Math.sin(r),500+40*Math.cos(r),66+40*Math.sin(r),'#ef4444',1.8);}).join('');
+  return SV(640,156,BG(640,156)+box(10,'اهتزازية',vib)+box(164,'انتقالية',tr)+box(318,'دورانية',ro)+box(472,'عشوائية',ra),'أنواع الحركة الجزيئية الأربعة: اهتزازية وانتقالية ودورانية وعشوائية');
+};
+F.filtration=function(){
+  let g=`<path d="M120 40 H260 L205 120 V150 H175 V120 Z" fill="#e0f2fe" stroke="#475569" stroke-width="3"/><path d="M135 46 L190 118 L245 46" fill="#fef9c3" stroke="#a16207" stroke-width="2.5"/>`;
+  [[170,100],[185,106],[200,100],[190,92],[178,112],[210,92],[162,90]].forEach(p=>{ g+=circ(p[0]+4,p[1],4,'#d6a65a'); });
+  g+=`<path d="M190 150 v14" stroke="#38bdf8" stroke-width="3"/>`+circ(190,170,4,'#38bdf8')+`<path d="M150 180 H230 L224 232 H156 Z" fill="#e0f2fe" stroke="#475569" stroke-width="3"/><path d="M152 206 H228 L224 232 H156 Z" fill="#7dd3fc"/>`;
+  g+=TX(362,70,'قمع زجاجي + ورقة ترشيح','font-size="13" font-weight="800" fill="#0f172a"')+`<path d="M290 66 L248 80" stroke="#475569" stroke-width="2"/>`+TX(362,108,'الرمل يبقى على الورقة','font-size="13" font-weight="800" fill="#92400e"')+`<path d="M290 106 L218 104" stroke="#92400e" stroke-width="2"/>`+TX(362,208,'الماء النقي ينفذ من الورقة','font-size="13" font-weight="800" fill="#0369a1"')+`<path d="M290 204 L228 210" stroke="#0369a1" stroke-width="2"/>`;
+  return SV(460,246,BG(460,246)+g,'الترشيح: قمع فيه ورقة ترشيح يحتجز الرمل ويمرر الماء إلى الكأس');
+};
+F.sepfunnel=function(){
+  let g=`<circle cx="190" cy="52" r="26" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><path d="M170 70 L130 150 Q190 160 250 150 L210 70 Z" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>`+
+   `<path d="M146 122 Q190 132 234 122 L250 150 Q190 160 130 150 Z" fill="#7dd3fc"/><path d="M158 100 Q190 108 222 100 L234 122 Q190 132 146 122 Z" fill="#fde047"/>`+
+   `<rect x="182" y="152" width="16" height="40" fill="#f1f5f9" stroke="#475569" stroke-width="2.5"/><rect x="168" y="168" width="44" height="10" rx="5" fill="#ef4444"/><path d="M190 192 v12" stroke="#38bdf8" stroke-width="3"/>`+
+   `<path d="M150 214 H230 L224 262 H156 Z" fill="#e0f2fe" stroke="#475569" stroke-width="3"/><path d="M153 238 H227 L224 262 H156 Z" fill="#7dd3fc"/>`;
+  g+=TX(350,100,'طبقة الزيت (كثافته أقل)','font-size="13" font-weight="800" fill="#a16207"')+`<path d="M290 98 L222 104" stroke="#a16207" stroke-width="2"/>`+TX(350,140,'طبقة الماء (كثافته أعلى)','font-size="13" font-weight="800" fill="#0369a1"')+`<path d="M290 138 L238 134" stroke="#0369a1" stroke-width="2"/>`+TX(350,176,'صمام التحكم','font-size="13" font-weight="800" fill="#dc2626"')+`<path d="M290 172 L214 173" stroke="#dc2626" stroke-width="2"/>`;
+  return SV(460,276,BG(460,276)+g,'قمع الفصل: الزيت في الأعلى والماء في الأسفل ويُفتح الصمام لفصل الماء');
+};
+F.centrifuge=function(){
+  let g=circ(130,120,86,'#e2e8f0','stroke="#475569" stroke-width="3"')+circ(130,120,14,'#64748b');
+  [0,90,180,270].forEach(a=>{ g+=`<g transform="translate(130 120) rotate(${a})"><rect x="22" y="-9" width="56" height="18" rx="9" fill="#fff" stroke="#475569" stroke-width="2.5"/><rect x="40" y="-7" width="36" height="14" rx="7" fill="#dc2626"/><rect x="26" y="-7" width="16" height="14" rx="6" fill="#fde68a"/></g>`; });
+  g+=`<path d="M60 40 a98 98 0 0 1 72 -16" stroke="#0d9488" stroke-width="3.5" fill="none"/>`+arrowD(118,26,134,24,'#0d9488',3.5)+TX(130,236,'جهاز الطرد المركزي (منظر علوي)','font-size="12" font-weight="800" fill="#0f172a"');
+  g+=`<rect x="300" y="30" width="46" height="170" rx="23" fill="#fff" stroke="#475569" stroke-width="3"/><path d="M303 90 V178 a20 20 0 0 0 40 0 V90 Z" fill="#dc2626"/><path d="M303 54 a20 20 0 0 1 40 0 V90 H303 Z" fill="#fde68a"/>`+TX(425,70,'بلازما الدم (فوق)','font-size="13" font-weight="800" fill="#a16207"')+`<path d="M370 68 L346 66" stroke="#a16207" stroke-width="2"/>`+TX(425,150,'مكونات أثقل (تحت)','font-size="13" font-weight="800" fill="#b91c1c"')+`<path d="M370 148 L346 146" stroke="#b91c1c" stroke-width="2"/>`+TX(323,236,'أنبوبة الدم بعد الدوران','font-size="12" font-weight="800" fill="#0f172a"');
+  return SV(500,252,BG(500,252)+g,'الطرد المركزي: دوران سريع يفصل بلازما الدم عن مكوناته الأثقل');
+};
+F.chroma=function(){
+  let g=`<path d="M70 200 H230 L224 250 H76 Z" fill="#e0f2fe" stroke="#475569" stroke-width="3"/><path d="M74 224 H226 L224 250 H76 Z" fill="#bae6fd"/>`+
+   `<rect x="136" y="30" width="30" height="214" fill="#fffef5" stroke="#94a3b8" stroke-width="2"/><rect x="136" y="170" width="30" height="74" fill="#fef3c7" opacity=".9"/>`+
+   `<rect x="138" y="168" width="26" height="14" rx="7" fill="#7c3aed" opacity=".9"/><rect x="138" y="132" width="26" height="12" rx="6" fill="#16a34a" opacity=".9"/><rect x="138" y="96" width="26" height="12" rx="6" fill="#2563eb" opacity=".9"/>`+
+   circ(151,214,5,'#111827');
+  g+=`<path d="M151 244 V32" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4 4"/>`+arrowD(151,60,151,40,'#0d9488',2.5);
+  g+=TX(372,60,'الطور الثابت: الورقة','font-size="13" font-weight="800" fill="#0f172a"')+`<path d="M300 58 L168 62" stroke="#475569" stroke-width="2"/>`+TX(372,102,'مكوّن ينتشر بسرعة أكبر (أعلى)','font-size="13" font-weight="800" fill="#1d4ed8"')+`<path d="M300 100 L168 102" stroke="#1d4ed8" stroke-width="2"/>`+TX(372,176,'مكوّن ينتشر ببطء (أدنى)','font-size="13" font-weight="800" fill="#6d28d9"')+`<path d="M300 174 L168 176" stroke="#6d28d9" stroke-width="2"/>`+TX(372,214,'نقطة العينة','font-size="13" font-weight="800" fill="#111827"')+`<path d="M300 212 L160 214" stroke="#111827" stroke-width="2"/>`+TX(372,246,'الطور المتحرك: المذيب في الوعاء','font-size="13" font-weight="800" fill="#0369a1"')+`<path d="M290 244 L228 238" stroke="#0369a1" stroke-width="2"/>`;
+  return SV(480,262,BG(480,262)+g,'الكروماتوغرافيا الورقية: المذيب (الطور المتحرك) يصعد في الورقة (الطور الثابت) فتنفصل مكونات العينة');
+};
+F.electro=function(){
+  let g=`<rect x="150" y="22" width="120" height="40" rx="8" fill="#fff" stroke="#475569" stroke-width="3"/>`+TX(180,48,'−','font-size="26" font-weight="800" fill="#2563eb"')+TX(240,48,'+','font-size="26" font-weight="800" fill="#dc2626"')+TX(210,16,'بطارية','font-size="12" font-weight="800" fill="#0f172a"')+
+   `<path d="M165 62 V100 H105 V176 M255 62 V100 H315 V176" stroke="#475569" stroke-width="3" fill="none"/>`+
+   `<path d="M60 150 H360 V260 Q360 274 346 274 H74 Q60 274 60 260 Z" fill="#e0f2fe" stroke="#475569" stroke-width="3"/><path d="M62 170 H358 V260 Q358 272 346 272 H74 Q62 272 62 260 Z" fill="#bae6fd"/>`+
+   `<rect x="98" y="166" width="14" height="96" rx="3" fill="#374151"/><rect x="308" y="166" width="14" height="96" rx="3" fill="#374151"/>`+
+   `<rect x="84" y="108" width="42" height="104" rx="6" fill="#f1f5f9" fill-opacity=".8" stroke="#64748b" stroke-width="2.5"/><rect x="85.5" y="150" width="39" height="60" fill="#fde68a" opacity=".8"/>`+
+   `<rect x="294" y="108" width="42" height="104" rx="6" fill="#f1f5f9" fill-opacity=".8" stroke="#64748b" stroke-width="2.5"/><rect x="295.5" y="180" width="39" height="30" fill="#fecaca" opacity=".85"/>`;
+  [[92,190],[104,176],[116,196],[98,160],[110,164]].forEach(p=>g+=circ(p[0],p[1]+10,2.6,'#f59e0b')); [[306,196],[320,198],[312,188]].forEach(p=>g+=circ(p[0],p[1],2.6,'#ef4444'));
+  g+=TX(105,292,'كاثود (−): H₂ حجمان','font-size="12.5" font-weight="800" fill="#2563eb"')+TX(315,292,'أنود (+): O₂ حجم واحد','font-size="12.5" font-weight="800" fill="#dc2626"')+TX(210,314,'قطبا كرافيت في ماء فيه قليل من ملح الطعام','font-size="12" font-weight="800" fill="#0f172a"');
+  return SV(420,330,BG(420,330)+g,'خلية التحليل الكهربائي للماء: يتجمع حجمان من الهيدروجين عند الكاثود وحجم من الأوكسجين عند الأنود');
+};
+F.water=function(){
+  let g=`<path d="M200 120 L120 60 M200 120 L280 60" stroke="#94a3b8" stroke-width="5"/>`+circ(200,120,36,'#ef4444')+TX(200,127,'O','font-size="24" font-weight="800" fill="#fff"')+circ(120,60,20,'#3b82f6')+TX(120,67,'H','font-size="18" font-weight="800" fill="#fff"')+circ(280,60,20,'#3b82f6')+TX(280,67,'H','font-size="18" font-weight="800" fill="#fff"');
+  g+=TX(200,176,'δ−  شحنة سالبة (ذرة الأوكسجين الكبيرة)','font-size="13" font-weight="800" fill="#b91c1c"')+TX(84,66,'δ+','font-size="15" font-weight="800" fill="#1d4ed8"')+TX(316,66,'δ+','font-size="15" font-weight="800" fill="#1d4ed8"')+TX(200,22,'شحنة موجبة (ذرتا الهيدروجين)','font-size="11" font-weight="800" fill="#1d4ed8"');
+  return SV(400,196,BG(400,196)+g,'جزيء الماء على شكل حرف V: ذرتا هيدروجين موجبتان وذرة أوكسجين سالبة');
+};
+
 /* واجهة موحدة: spec.name */
+
+/* ذرة بنموذج المدارات: args {z, n(نيوترونات), ch(شحنة), name, w} */
+const DIST=z=>{ const a=[]; let r=z; for(const c of [2,8,8,8]){ if(r<=0) break; a.push(Math.min(c,r)); r-=Math.min(c,r); } return a; };
+F.bohrAtom=function(o){
+  const z=o.z, e=o.e!=null?o.e:z, d=DIST(e), R=[0,34,58,80,100][d.length]||34, W=2*(R+28), cx=W/2, cy=W/2; let g='';
+  d.forEach((k,i)=>{ const r=24+i*22; g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#94a3b8" stroke-width="1.5"/>`;
+    for(let j=0;j<k;j++){ const a=-Math.PI/2+2*Math.PI*j/k+(i*.5); g+=`<circle cx="${cx+r*Math.cos(a)}" cy="${cy+r*Math.sin(a)}" r="4.6" fill="#ef4444" stroke="#991b1b" stroke-width="1"/>`; } });
+  g+=`<circle cx="${cx}" cy="${cy}" r="15" fill="#22c55e" stroke="#166534" stroke-width="2"/>`+TX(cx,cy+4,(o.nuc||z+'+'),'font-size="11" font-weight="800" fill="#fff"');
+  const lab=(o.name||'')+(o.ch?' ('+o.ch+')':'');
+  return `<g>${g}</g>`+(lab?TX(cx,W+16,lab,'font-size="13" font-weight="800" fill="#0f172a"'):'');
+};
+/* شكل: مجموعة ذرات/أيونات بجانب بعض: args {items:[{z,e,name,ch,nuc}]} */
+F.atomsRow=function(o){
+  const parts=o.items.map(it=>{ const d=DIST(it.e!=null?it.e:it.z), R=[0,34,58,80,100][d.length]||34; return {it,W:2*(R+28)}; });
+  const gap=36, tw=parts.reduce((a,p)=>a+p.W,0)+gap*(parts.length-1), H=Math.max(...parts.map(p=>p.W))+34; let x=0, inner='';
+  parts.forEach((p,i)=>{ inner+=`<g transform="translate(${x} ${(H-34-p.W)/2})">${F.bohrAtom(p.it)}</g>`; if(i<parts.length-1) inner+=TX(x+p.W+gap/2,H/2-6,o.arrow||'←','font-size="26" fill="#475569"'); x+=p.W+gap; });
+  return SV(tw,H,inner,o.alt);
+};
+/* نواة النظائر: args {items:[{p,n,label}]} */
+F.isotopes=function(o){
+  const W=o.items.length*130+10; let g='';
+  o.items.forEach((it,i)=>{ const cx=70+i*130, cy=70; g+=`<circle cx="${cx}" cy="${cy}" r="44" fill="#fff" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    let pp=it.p, nn=it.n; const types=[]; while(pp>0||nn>0){ if(pp>0){types.push(1);pp--;} if(nn>0){types.push(0);nn--;} }
+    types.forEach((isP,k)=>{ const ang=k*2.399963, r=Math.min(32,8+Math.sqrt(k)*7.4); g+=`<circle cx="${cx+r*Math.cos(ang)}" cy="${cy+r*Math.sin(ang)}" r="6" fill="${isP?'#22c55e':'#94a3b8'}" stroke="#334155" stroke-width=".8"/>`; });
+    g+=TX(cx,138,it.label,'font-size="13" font-weight="800" fill="#0f172a"')+TX(cx,156,'p='+it.p+' ، n='+it.n,'font-size="11" fill="#475569"'); });
+  g+=TX(W/2,176,o.note||'','font-size="11" fill="#64748b"');
+  return SV(W,182,g,o.alt);
+};
+
+/* ===== الجدول الدوري (بيانات مشتركة مع المختبر) ===== */
+C.PT=(function(){
+  const G='H . . . . . . . . . . . . . . . . He|Li Be . . . . . . . . . . B C N O F Ne|Na Mg . . . . . . . . . . Al Si P S Cl Ar|K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr|Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe|Cs Ba * Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn|Fr Ra * Rf Db Sg Bh Hs Mt Ds Rg Cn Uut Fl Uup Lv Uus Uuo';
+  const LAN='La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu'.split(' '), ACT='Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr'.split(' ');
+  const cells=[]; let z=0; const Z={};
+  G.split('|').forEach((row,pi)=>{ row.split(' ').forEach((sy,gi)=>{ if(sy==='.') return; if(sy==='*'){ return; } cells.push({s:sy,p:pi+1,g:gi+1}); }); });
+  /* الأعداد الذرية */
+  const ORDER='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Uut Fl Uup Lv Uus Uuo'.split(' ');
+  ORDER.forEach((s,i)=>Z[s]=i+1);
+  const all=cells.map(c=>Object.assign(c,{z:Z[c.s]}));
+  LAN.forEach((s,i)=>all.push({s,z:Z[s],p:8.4,g:3+i,f:'lan'})); ACT.forEach((s,i)=>all.push({s,z:Z[s],p:9.4,g:3+i,f:'act'}));
+  const META=new Set(['B','Si','Ge','As','Sb','Te','Po']), NONM=new Set(['H','C','N','O','F','P','S','Cl','Se','Br','I','At','He','Ne','Ar','Kr','Xe','Rn','Uuo']);
+  all.forEach(c=>{ c.cls=META.has(c.s)?'m':NONM.has(c.s)?'n':'f'; });
+  const FAM={1:'الفلزات القلوية',2:'الفلزات القلوية الترابية',13:'عائلة البورون',14:'عائلة الكاربون',15:'عائلة النتروجين',16:'عائلة الأوكسجين',17:'الهالوجينات',18:'الغازات الخاملة (النبيلة)'};
+  return {cells:all,Z,FAM,CLS:{f:'فلز',n:'لافلز',m:'شبه فلز'}};
+})();
+F.ptable=function(o){ o=o||{}; const s=30, W=18*s+40, H=9.8*s+10, col={f:'#bfdbfe',n:'#bbf7d0',m:'#fed7aa'}; let g=''; const hi=o.hi||[];
+  C.PT.cells.forEach(c=>{ const x=36+(c.g-1)*s, y=6+(c.p-1)*s+(c.p>7?6:0); const on=hi.length&&(hi.indexOf(c.s)>=0||hi.indexOf('g'+c.g)>=0&&!c.f&&c.s!=='H'||hi.indexOf('p'+Math.floor(c.p))>=0&&!c.f);
+    g+=`<g data-s="${c.s}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${s-2}" height="${s-2}" rx="4" fill="${col[c.cls]}" ${on?'stroke="#ef4444" stroke-width="3"':'stroke="#94a3b8" stroke-width="1"'} opacity="${hi.length&&!on?.45:1}"/>`+TX(x+(s-2)/2,y+13,c.s,'font-size="11" font-weight="800" fill="#0f172a"')+TX(x+(s-2)/2,y+24,c.z,'font-size="7.5" fill="#475569"')+'</g>'; });
+  for(let p=1;p<=7;p++) g+=TX(18,6+(p-1)*s+s/2+3,p,'font-size="11" font-weight="800" fill="#0369a1"');
+  for(let k of [1,2,13,14,15,16,17,18]) g+=TX(36+(k-1)*s+(s-2)/2,H-4,'ز'+k,'font-size="8" fill="#64748b"');
+  return SV(W,H,g,o.alt||'الجدول الدوري');
+};
+
+/* ===== معادلة بالنماذج الجزيئية ===== */
+F.eqn=function(o){ o=o||{}; const COL={H:['#93c5fd','#1d4ed8'],O:['#f87171','#991b1b'],N:['#a78bfa','#5b21b6'],Cl:['#4ade80','#166534'],F:['#86efac','#166534'],C:['#6b7280','#111827'],Br:['#fb923c','#9a3412'],I:['#c084fc','#6b21a8'],Na:['#fde047','#a16207'],Mg:['#d1d5db','#4b5563'],K:['#f9a8d4','#9d174d'],P:['#fdba74','#9a3412'],S:['#fde68a','#92400e'],Zn:['#cbd5e1','#334155'],Ca:['#e2e8f0','#475569']};
+  const parse=m=>{ const r=[]; (m.match(/[A-Z][a-z]?\d*/g)||[]).forEach(t=>{ const e=t.match(/[A-Z][a-z]?/)[0], n=+(t.slice(e.length)||1); for(let i=0;i<n;i++) r.push(e); }); return r; };
+  const side=(terms,x0)=>{ let g='',x=x0; terms.forEach((t,i)=>{ if(i){ g+=TX(x+8,56,'+','font-size="22" font-weight="800" fill="#334155"'); x+=26; }
+      for(let k=0;k<(t.c||1);k++){ const at=parse(t.m); at.forEach((e,j)=>{ const c=COL[e]||['#e5e7eb','#374151']; g+=`<circle cx="${x+13+j*19}" cy="${52+(at.length>2&&j%2?9:0)}" r="${e==='H'?11:14}" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/>`+TX(x+13+j*19,(56+(at.length>2&&j%2?9:0)),e,'font-size="10" font-weight="800" fill="#0f172a"'); }); x+=at.length*19+14; }
+      g+=TX(x-8-((t.c||1)*0),96,(t.c&&t.c>1?t.c+' ':'')+t.m.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]),'font-size="13" font-weight="800" fill="#0f172a" direction="ltr"'); x+=10; });
+    return {g,x}; };
+  const L=side(o.left||[],12); const R=side(o.right||[],L.x+60);
+  const W=Math.max(R.x+12,300);
+  const arrow=`<line x1="${L.x+8}" y1="52" x2="${L.x+44}" y2="52" stroke="#ef4444" stroke-width="3"/><polygon points="${L.x+44},46 ${L.x+54},52 ${L.x+44},58" fill="#ef4444"/>`;
+  return SV(W,112,L.g+arrow+R.g,o.alt||'معادلة كيميائية بالنماذج');
+};
 F.make=function(s){
   const P=s.args||{};
   switch(s.name){
@@ -273,6 +409,11 @@ F.make=function(s){
     case 'ionic': return F.ionic(P);
     case 'covalent': return F.covalent(P.mol,{alt:s.alt,scale:P.scale}) ;
     case 'notation': return F.notation();
+    case 'eqn': return F.eqn(Object.assign({alt:s.alt},P));
+    case 'ptable': return F.ptable(Object.assign({alt:s.alt},P));
+    case 'bohr': return F.atomsRow({items:[P],alt:s.alt});
+    case 'atomsRow': return F.atomsRow(Object.assign({alt:s.alt},P));
+    case 'isotopes': return F.isotopes(Object.assign({alt:s.alt},P));
     case 'lattice': return F.lattice(P);
     case 'shatter': return F.shatter();
     case 'conduct': return F.conduct(P.kind,P);
@@ -288,6 +429,14 @@ F.make=function(s){
     case 'phscale': return F.phscale();
     case 'seesaw': return F.seesaw();
     case 'shells': return F.shellsDiagram();
+    case 'states': return F.states();
+    case 'motions': return F.motions();
+    case 'filtration': return F.filtration();
+    case 'sepfunnel': return F.sepfunnel();
+    case 'centrifuge': return F.centrifuge();
+    case 'chroma': return F.chroma();
+    case 'electro': return F.electro();
+    case 'water': return F.water();
     case 'multi': return (P.parts||[]).map(p=>F.make(p)).join('<div style="height:8px"></div>');
     default: return '';
   }
