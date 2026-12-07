@@ -4,7 +4,83 @@
    "id": "m1",
    "name": "الصف الأول المتوسط",
    "short": "الأول المتوسط",
-   "status": "soon"
+   "status": "active",
+   "subjects": [
+    {
+     "id": "chem",
+     "name": "الكيمياء",
+     "book": "كتاب الكيمياء للصف الأول المتوسط — الطبعة الثامنة 2025 (وزارة التربية، جمهورية العراق)",
+     "bookFile": "books/m1-chem-2025.pdf",
+     "units": [
+      {
+       "n": 1,
+       "name": "المادة"
+      },
+      {
+       "n": 2,
+       "name": "الجدول الدوري"
+      }
+     ],
+     "chapters": [
+      {
+       "id": "ch1",
+       "num": 1,
+       "unit": 1,
+       "name": "خواص المادة",
+       "pages": [
+        6,
+        24
+       ],
+       "theme": "blue",
+       "icon": "flask",
+       "status": "ready",
+       "path": "data/m1/chem/ch1/"
+      },
+      {
+       "id": "ch2",
+       "num": 2,
+       "unit": 1,
+       "name": "الذرات والعناصر والمركبات",
+       "pages": [
+        25,
+        48
+       ],
+       "theme": "violet",
+       "icon": "atom",
+       "status": "ready",
+       "path": "data/m1/chem/ch2/"
+      },
+      {
+       "id": "ch3",
+       "num": 3,
+       "unit": 2,
+       "name": "ترتيب العناصر وأصنافها",
+       "pages": [
+        50,
+        70
+       ],
+       "theme": "green",
+       "icon": "ptable",
+       "status": "ready",
+       "path": "data/m1/chem/ch3/"
+      },
+      {
+       "id": "ch4",
+       "num": 4,
+       "unit": 2,
+       "name": "التفاعلات الكيميائية والتعبير عنها",
+       "pages": [
+        71,
+        88
+       ],
+       "theme": "orange",
+       "icon": "reaction",
+       "status": "ready",
+       "path": "data/m1/chem/ch4/"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "m2",
