@@ -1,0 +1,622 @@
+{
+ "labs": [
+  {
+   "id": "shapes",
+   "kind": "experiment",
+   "icon": "atom",
+   "scene": "guided",
+   "title": "نشاط: ما أهمية الترتيب؟",
+   "pageLabel": "ص 50",
+   "goal": "أن أقارن زمن البحث عن الشكل قبل الترتيب وبعده.",
+   "materials": [
+    "ورق مقوى",
+    "مقص",
+    "قلم"
+   ],
+   "how": "اضغط الزر لتنفيذ كل خطوة ثم أجب عن السؤال.",
+   "steps": [
+    {
+     "id": "s1",
+     "text": "ابعثر الأشكال من دون ترتيب وابحث عن المربع رقم 5."
+    },
+    {
+     "id": "s2",
+     "text": "أجب: أين يكون البحث أسرع؟"
+    },
+    {
+     "id": "s3",
+     "text": "رتّب الأشكال في أربعة صفوف بحسب أرقامها."
+    },
+    {
+     "id": "s4",
+     "text": "ابحث عن المربع رقم 5 مرة أخرى."
+    },
+    {
+     "id": "s5",
+     "text": "أجب: ما فائدة الترتيب؟"
+    }
+   ],
+   "results": [
+    "قبل الترتيب: زمن البحث أطول (توضيحي ≈ 12 ثانية).",
+    "بعد الترتيب: زمن البحث أقصر (توضيحي ≈ 3 ثوان).",
+    "الترتيب يسهّل الوصول إلى المطلوب."
+   ],
+   "conclusion": "الترتيب يختصر زمن البحث، وكذلك ترتيب العناصر في الجدول الدوري (ص50).",
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "سبب تقليل الزمن بعد الترتيب:",
+     "opts": [
+      "سهولة التنبؤ بموقع الشكل",
+      "زيادة عدد الأشكال",
+      "اختلاف الألوان",
+      "كبر الأشكال"
+     ],
+     "a": 0,
+     "why": "ص50.",
+     "p": 50
+    }
+   ],
+   "teacherNote": "الكتاب لا يعطي أزمنة؛ الأزمنة توضيحية والنتيجة استنتاج من فكرة الدرس.",
+   "stages": [
+    {
+     "step": "s1",
+     "act": "ابعثر الأشكال وابحث",
+     "html": "<svg viewBox=\"0 0 420 250\" width=\"100%\" style=\"max-width:420px\"><rect width=\"420\" height=\"250\" fill=\"#f1f5f9\" rx=\"12\"/><rect x=\"141\" y=\"166\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"159\" y=\"186\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><rect x=\"298\" y=\"48\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"316\" y=\"68\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><rect x=\"209\" y=\"169\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"227\" y=\"189\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><rect x=\"262\" y=\"175\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"280\" y=\"195\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><rect x=\"317\" y=\"31\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"335\" y=\"51\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><rect x=\"330\" y=\"18\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"348\" y=\"38\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><rect x=\"260\" y=\"81\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"278\" y=\"101\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><rect x=\"302\" y=\"74\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"320\" y=\"94\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><rect x=\"118\" y=\"198\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"136\" y=\"218\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><rect x=\"260\" y=\"153\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"278\" y=\"173\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><rect x=\"301\" y=\"136\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"319\" y=\"156\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><rect x=\"223\" y=\"178\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"241\" y=\"198\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><rect x=\"97\" y=\"74\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"115\" y=\"94\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><rect x=\"345\" y=\"53\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"363\" y=\"73\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><polygon points=\"287,144 307,114 327,144\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"305\" y=\"134\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><polygon points=\"27,216 47,186 67,216\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"45\" y=\"206\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><polygon points=\"52,85 72,55 92,85\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"70\" y=\"75\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><polygon points=\"322,55 342,25 362,55\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"340\" y=\"45\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><polygon points=\"174,52 194,22 214,52\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"192\" y=\"42\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><polygon points=\"157,166 177,136 197,166\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"175\" y=\"156\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><polygon points=\"324,229 344,199 364,229\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"342\" y=\"219\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><circle cx=\"234\" cy=\"212\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"234\" y=\"217\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><circle cx=\"254\" cy=\"131\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"254\" y=\"136\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><circle cx=\"331\" cy=\"143\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"331\" y=\"148\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><circle cx=\"104\" cy=\"123\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"104\" y=\"128\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><circle cx=\"85\" cy=\"39\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"85\" y=\"44\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><circle cx=\"105\" cy=\"156\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"105\" y=\"161\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><circle cx=\"147\" cy=\"96\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"147\" y=\"101\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><text x=\"210\" y=\"244\" font-size=\"14\" font-weight=\"800\" fill=\"#0369a1\" text-anchor=\"middle\">أشكال غير مرتبة — الزمن ≈ 12 ثانية</text></svg>",
+     "cap": "البحث بين أشكال غير مرتبة طويل"
+    },
+    {
+     "step": "s3",
+     "act": "رتّب الأشكال",
+     "html": "<svg viewBox=\"0 0 420 250\" width=\"100%\" style=\"max-width:420px\"><rect width=\"420\" height=\"250\" fill=\"#f1f5f9\" rx=\"12\"/><rect x=\"40\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"58\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><rect x=\"95\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"113\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><rect x=\"150\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"168\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><rect x=\"205\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"223\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><rect x=\"260\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"278\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><rect x=\"315\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"333\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><rect x=\"370\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"388\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><rect x=\"40\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"58\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><rect x=\"95\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"113\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><rect x=\"150\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"168\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><rect x=\"205\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"223\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><rect x=\"260\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"278\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><rect x=\"315\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"333\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><rect x=\"370\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"388\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><polygon points=\"40,160 60,130 80,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"58\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><polygon points=\"95,160 115,130 135,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"113\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><polygon points=\"150,160 170,130 190,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"168\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><polygon points=\"205,160 225,130 245,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"223\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><polygon points=\"260,160 280,130 300,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"278\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><polygon points=\"315,160 335,130 355,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"333\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><polygon points=\"370,160 390,130 410,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"388\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><circle cx=\"56\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"56\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><circle cx=\"111\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"111\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><circle cx=\"166\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"166\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><circle cx=\"221\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"221\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><circle cx=\"276\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"276\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><circle cx=\"331\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"331\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><circle cx=\"386\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"386\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><text x=\"210\" y=\"244\" font-size=\"14\" font-weight=\"800\" fill=\"#0369a1\" text-anchor=\"middle\">أشكال مرتبة بأرقامها 1–7</text></svg>",
+     "cap": "الأشكال مرتبة في أربعة صفوف"
+    },
+    {
+     "step": "s4",
+     "act": "ابحث عن المربع 5",
+     "html": "<svg viewBox=\"0 0 420 250\" width=\"100%\" style=\"max-width:420px\"><rect width=\"420\" height=\"250\" fill=\"#f1f5f9\" rx=\"12\"/><rect x=\"40\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"58\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><rect x=\"95\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"113\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><rect x=\"150\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"168\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><rect x=\"205\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"223\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><rect x=\"260\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"278\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><rect x=\"315\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"333\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><rect x=\"370\" y=\"30\" width=\"36\" height=\"30\" fill=\"#fecaca\" stroke=\"#475569\" rx=\"3\"/><text x=\"388\" y=\"50\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><rect x=\"40\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"58\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><rect x=\"95\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"113\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><rect x=\"150\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"168\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><rect x=\"205\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"223\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><rect x=\"260\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"278\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><rect x=\"315\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"333\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><rect x=\"370\" y=\"80\" width=\"44\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#475569\" rx=\"3\"/><text x=\"388\" y=\"100\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><polygon points=\"40,160 60,130 80,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"58\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><polygon points=\"95,160 115,130 135,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"113\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><polygon points=\"150,160 170,130 190,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"168\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><polygon points=\"205,160 225,130 245,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"223\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><polygon points=\"260,160 280,130 300,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"278\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><polygon points=\"315,160 335,130 355,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"333\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><polygon points=\"370,160 390,130 410,160\" fill=\"#bbf7d0\" stroke=\"#475569\"/><text x=\"388\" y=\"150\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><circle cx=\"56\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"56\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">1</text><circle cx=\"111\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"111\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">2</text><circle cx=\"166\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"166\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">3</text><circle cx=\"221\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"221\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">4</text><circle cx=\"276\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"276\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">5</text><circle cx=\"331\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"331\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">6</text><circle cx=\"386\" cy=\"195\" r=\"16\" fill=\"#fde68a\" stroke=\"#475569\"/><text x=\"386\" y=\"200\" font-size=\"12\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">7</text><text x=\"210\" y=\"244\" font-size=\"14\" font-weight=\"800\" fill=\"#0369a1\" text-anchor=\"middle\">الزمن ≈ 3 ثوان</text></svg>",
+     "cap": "البحث بعد الترتيب أسرع"
+    }
+   ],
+   "asks": {
+    "s2": {
+     "title": "أين تتوقع أن يكون البحث أسرع؟",
+     "opts": [
+      "بعد الترتيب",
+      "قبل الترتيب",
+      "لا فرق",
+      "لا يمكن البحث"
+     ],
+     "ok": 0,
+     "wrong": "الأشكال المرتبة يسهل إيجادها."
+    },
+    "s5": {
+     "title": "ما فائدة الترتيب؟",
+     "opts": [
+      "يسهّل ويسرّع الوصول إلى المعلومة",
+      "يزيد الأشكال",
+      "يغير الألوان",
+      "لا فائدة"
+     ],
+     "ok": 0,
+     "wrong": "ص50."
+    }
+   }
+  },
+  {
+   "id": "ptfind",
+   "kind": "tool",
+   "icon": "ptable",
+   "scene": "ptfind",
+   "title": "أداة: استكشف الجدول الدوري",
+   "pageLabel": "ص 51–54",
+   "goal": "أن أحدد موقع العنصر بالدورة والزمرة وصنفه.",
+   "materials": [
+    "الجدول الدوري"
+   ],
+   "how": "اضغط على العنصر المطلوب في الجدول.",
+   "steps": [
+    {
+     "id": "s1",
+     "text": "اعثر على الصوديوم Na."
+    },
+    {
+     "id": "s2",
+     "text": "اعثر على الكلور Cl."
+    },
+    {
+     "id": "s3",
+     "text": "اعثر على الكربتون Kr."
+    },
+    {
+     "id": "s4",
+     "text": "اعثر على الحديد Fe."
+    }
+   ],
+   "results": [
+    "Na: الدورة 3، الزمرة 1، فلز.",
+    "Cl: الدورة 3، الزمرة 17، لافلز.",
+    "Kr: الدورة 4، الزمرة 18، لافلز (غاز خامل).",
+    "Fe: الدورة 4، فلز."
+   ],
+   "conclusion": "الدورة هي الصف الأفقي والزمرة هي العمود الرأسي (ص52).",
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "الأعمدة الرأسية في الجدول تسمى:",
+     "opts": [
+      "الزمر",
+      "الدورات",
+      "المدارات",
+      "الصفوف"
+     ],
+     "a": 0,
+     "why": "ص52.",
+     "p": 52
+    },
+    {
+     "type": "mcq",
+     "q": "عدد الدورات:",
+     "opts": [
+      "7",
+      "8",
+      "10",
+      "18"
+     ],
+     "a": 0,
+     "why": "ص52.",
+     "p": 52
+    }
+   ],
+   "cfg": {
+    "targets": [
+     {
+      "s": "Na",
+      "q": "اضغط على الصوديوم Na"
+     },
+     {
+      "s": "Cl",
+      "q": "اضغط على الكلور Cl"
+     },
+     {
+      "s": "Kr",
+      "q": "اضغط على الكربتون Kr"
+     },
+     {
+      "s": "Fe",
+      "q": "اضغط على الحديد Fe"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ptperiod",
+   "kind": "tool",
+   "icon": "ptable",
+   "scene": "ptperiod",
+   "title": "أنماط الجدول الدوري",
+   "pageLabel": "ص 54",
+   "goal": "أن أجد نمط العناصر ذات الأعداد الذرية من 1 إلى 10.",
+   "materials": [
+    "بطاقات العناصر"
+   ],
+   "how": "اسحب كل عنصر إلى دورته.",
+   "steps": [
+    {
+     "id": "s1",
+     "text": "صنّف العناصر 1–10 بحسب الدورة."
+    },
+    {
+     "id": "s2",
+     "text": "أجب: ماذا يحدد رقم الدورة؟"
+    }
+   ],
+   "results": [
+    "الدورة الأولى: H وHe.",
+    "الدورة الثانية: Li وBe وB وC وN وO وF وNe."
+   ],
+   "conclusion": "رقم الدورة يدل على عدد المدارات الإلكترونية (ص52).",
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "عدد عناصر الدورة الأولى:",
+     "opts": [
+      "2",
+      "8",
+      "10",
+      "1"
+     ],
+     "a": 0,
+     "why": "ص52.",
+     "p": 52
+    }
+   ],
+   "teacherNote": "الكتاب لا يحدد نمط النشاط؛ النتيجة استنتاج من الجدول."
+  },
+  {
+   "id": "ptclass",
+   "kind": "tool",
+   "icon": "ptable",
+   "scene": "ptclass",
+   "title": "أداة: صنّف العناصر",
+   "pageLabel": "ص 56",
+   "goal": "أن أصنّف العناصر إلى فلزات ولافلزات وأشباه فلزات.",
+   "materials": [
+    "بطاقات العناصر"
+   ],
+   "how": "اسحب كل عنصر إلى مجموعته.",
+   "steps": [
+    {
+     "id": "s1",
+     "text": "صنّف العناصر."
+    },
+    {
+     "id": "s2",
+     "text": "أجب: أين تقع الفلزات في الجدول؟"
+    }
+   ],
+   "results": [
+    "الفلزات: Fe وCu وNa وAl.",
+    "اللافلزات: S وO وN وCl.",
+    "أشباه الفلزات: B وSi."
+   ],
+   "conclusion": "الخط المتعرج من B إلى Po يفصل الفلزات عن اللافلزات (ص56).",
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "السيليكون من:",
+     "opts": [
+      "أشباه الفلزات",
+      "الفلزات",
+      "اللافلزات",
+      "الغازات"
+     ],
+     "a": 0,
+     "why": "ص62.",
+     "p": 62
+    }
+   ]
+  },
+  {
+   "id": "heat",
+   "kind": "experiment",
+   "icon": "flask",
+   "scene": "guided",
+   "title": "نشاط: التوصيل الحراري للفلزات",
+   "pageLabel": "ص 57",
+   "goal": "أن أرى أن النحاس يوصل الحرارة.",
+   "materials": [
+    "كأس بلاستيكي",
+    "ماء حار",
+    "سلك نحاس"
+   ],
+   "how": "اضغط الزر لتنفيذ كل خطوة.",
+   "steps": [
+    {
+     "id": "s1",
+     "text": "ضع سلك النحاس في كأس ماء حار."
+    },
+    {
+     "id": "s2",
+     "text": "انتظر دقيقة ثم المس الطرف الآخر."
+    },
+    {
+     "id": "s3",
+     "text": "أجب: ماذا لاحظت؟"
+    },
+    {
+     "id": "s4",
+     "text": "أجب: ما الخاصية التي ظهرت؟"
+    }
+   ],
+   "results": [
+    "الطرف الآخر أصبح دافئاً.",
+    "النحاس **جيد التوصيل للحرارة**."
+   ],
+   "conclusion": "الفلزات جيدة التوصيل للحرارة، لذا تصنع منها أدوات الطبخ (ص57).",
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "خاصية تدل على صنع أدوات الطهو من الألمنيوم:",
+     "opts": [
+      "التوصيل الحراري",
+      "الهشاشة",
+      "العزل",
+      "الشفافية"
+     ],
+     "a": 0,
+     "why": "ص57.",
+     "p": 57
+    }
+   ],
+   "teacherNote": "الماء الحار يُعرض محاكاةً للمشاهدة؛ الكتاب لا يعطي النتيجة نصاً والمتوقع استنتاج.",
+   "stages": [
+    {
+     "step": "s1",
+     "act": "ضع السلك في الماء الحار",
+     "html": "<svg viewBox=\"0 0 420 200\" width=\"100%\" style=\"max-width:420px\"><rect width=\"420\" height=\"200\" fill=\"#f8fafc\" rx=\"12\"/><path d=\"M60 60 L80 160 H160 L180 60 Z\" fill=\"#fca5a5\" stroke=\"#475569\" stroke-width=\"3\"/><rect x=\"62\" y=\"84\" width=\"116\" height=\"74\" fill=\"#ef4444\" opacity=\".35\"/><path d=\"M120 40 L120 120 L330 120\" stroke=\"#b45309\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><defs><linearGradient id=\"gw\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#ef4444\"/><stop offset=\"1\" stop-color=\"#d1d5db\"/></linearGradient></defs><path d=\"M120 120 L330 120\" stroke=\"url(#gw)\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"335\" cy=\"120\" r=\"12\" fill=\"#d1d5db\" stroke=\"#7c2d12\"/><text x=\"210\" y=\"188\" font-size=\"14\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">السلك في الماء الحار</text></svg>",
+     "cap": "بدأت الحرارة تنتقل"
+    },
+    {
+     "step": "s2",
+     "act": "المس الطرف بعد دقيقة",
+     "html": "<svg viewBox=\"0 0 420 200\" width=\"100%\" style=\"max-width:420px\"><rect width=\"420\" height=\"200\" fill=\"#f8fafc\" rx=\"12\"/><path d=\"M60 60 L80 160 H160 L180 60 Z\" fill=\"#fca5a5\" stroke=\"#475569\" stroke-width=\"3\"/><rect x=\"62\" y=\"84\" width=\"116\" height=\"74\" fill=\"#ef4444\" opacity=\".35\"/><path d=\"M120 40 L120 120 L330 120\" stroke=\"#b45309\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><defs><linearGradient id=\"gw\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#ef4444\"/><stop offset=\"1\" stop-color=\"#fb923c\"/></linearGradient></defs><path d=\"M120 120 L330 120\" stroke=\"url(#gw)\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"335\" cy=\"120\" r=\"12\" fill=\"#fb923c\" stroke=\"#7c2d12\"/><text x=\"210\" y=\"188\" font-size=\"14\" font-weight=\"800\" fill=\"#0f172a\" text-anchor=\"middle\">الطرف الآخر أصبح دافئاً</text></svg>",
+     "cap": "انتقلت الحرارة عبر السلك"
+    }
+   ],
+   "asks": {
+    "s3": {
+     "title": "ماذا لاحظت؟",
+     "opts": [
+      "الطرف الآخر دافئ",
+      "بقي بارداً",
+      "ذاب السلك",
+      "تغير لونه إلى الأخضر"
+     ],
+     "ok": 0,
+     "wrong": "شاهد المحاكاة."
+    },
+    "s4": {
+     "title": "الخاصية التي ظهرت:",
+     "opts": [
+      "التوصيل الحراري",
+      "الطرق",
+      "الهشاشة",
+      "الشفافية"
+     ],
+     "ok": 0,
+     "wrong": "ص57."
+    }
+   }
+  },
+  {
+   "id": "coal",
+   "kind": "experiment",
+   "icon": "atom",
+   "scene": "guided",
+   "title": "نشاط: ما خواص الفحم؟",
+   "pageLabel": "ص 63",
+   "goal": "أن أستنتج هل الكاربون فلز أم لافلز.",
+   "materials": [
+    "قطعة فحم",
+    "ورقة",
+    "سكين"
+   ],
+   "how": "اضغط الزر لتنفيذ كل خطوة.",
+   "steps": [
+    {
+     "id": "s1",
+     "text": "اكسر قطعة الفحم وحركها بين أصابعك."
+    },
+    {
+     "id": "s2",
+     "text": "امسحها على ورقة بيضاء."
+    },
+    {
+     "id": "s3",
+     "text": "حاول طرقها أو قطعها."
+    },
+    {
+     "id": "s4",
+     "text": "أجب: هل الكاربون فلز أم لافلز؟"
+    }
+   ],
+   "results": [
+    "الفحم هش يتفتت.",
+    "لا لمعان له ويترك أثراً أسود.",
+    "لا يطرق ولا يسحب."
+   ],
+   "conclusion": "الكاربون لافلز (ص61 وص64).",
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "الكاربون:",
+     "opts": [
+      "لافلز",
+      "فلز",
+      "شبه فلز",
+      "غاز نبيل"
+     ],
+     "a": 0,
+     "why": "ص64.",
+     "p": 64
+    }
+   ],
+   "teacherNote": "الكتاب لا يعطي النتائج نصاً؛ الاستنتاج من خواص اللافلزات.",
+   "stages": [
+    {
+     "step": "s1",
+     "act": "اكسر الفحم",
+     "html": "<svg viewBox=\"0 0 420 200\" width=\"100%%\" style=\"max-width:420px\"><rect width=\"420\" height=\"200\" fill=\"#f8fafc\" rx=\"12\"/><polygon points=\"120,120 160,70 215,85 230,140 170,160\" fill=\"#1f2937\"/><polygon points=\"270,130 300,100 330,120 315,155\" fill=\"#111827\"/><polygon points=\"240,150 255,140 262,155\" fill=\"#111827\"/><text x=\"210\" y=\"188\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">يتكسر بسهولة إلى قطع صغيرة (هش)</text></svg>",
+     "cap": "هش"
+    },
+    {
+     "step": "s2",
+     "act": "امسحه على الورقة",
+     "html": "<svg viewBox=\"0 0 420 200\" width=\"100%%\" style=\"max-width:420px\"><rect width=\"420\" height=\"200\" fill=\"#f8fafc\" rx=\"12\"/><rect x=\"80\" y=\"60\" width=\"260\" height=\"100\" fill=\"#fff\" stroke=\"#94a3b8\"/><path d=\"M110 120 Q180 90 300 130\" stroke=\"#111827\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"210\" y=\"188\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">يترك أثراً أسود على الورقة ولا لمعان له</text></svg>",
+     "cap": "لا لمعان"
+    },
+    {
+     "step": "s3",
+     "act": "حاول الطرق",
+     "html": "<svg viewBox=\"0 0 420 200\" width=\"100%%\" style=\"max-width:420px\"><rect width=\"420\" height=\"200\" fill=\"#f8fafc\" rx=\"12\"/><polygon points=\"150,70 220,60 260,110 190,150\" fill=\"#1f2937\"/><path d=\"M280 50 L230 110\" stroke=\"#9ca3af\" stroke-width=\"8\"/><text x=\"210\" y=\"188\" font-size=\"14\" font-weight=\"800\" text-anchor=\"middle\">لا يمكن طرقه أو سحبه؛ يتفتت</text></svg>",
+     "cap": "لا يطرق"
+    }
+   ],
+   "asks": {
+    "s4": {
+     "title": "الكاربون:",
+     "opts": [
+      "لافلز",
+      "فلز",
+      "شبه فلز",
+      "غاز خامل"
+     ],
+     "ok": 0,
+     "wrong": "هش، بلا لمعان، رديء الطرق."
+    }
+   }
+  },
+  {
+   "id": "ptfamily",
+   "kind": "tool",
+   "icon": "ptable",
+   "scene": "ptfamily",
+   "title": "أداة: عائلات الجدول الدوري",
+   "pageLabel": "ص 59–66",
+   "goal": "أن أربط العناصر بعائلاتها.",
+   "materials": [
+    "بطاقات العناصر"
+   ],
+   "how": "اسحب كل عنصر إلى عائلته.",
+   "steps": [
+    {
+     "id": "s1",
+     "text": "صنّف العناصر."
+    },
+    {
+     "id": "s2",
+     "text": "أجب: ماذا تعني كلمة هالوجين؟"
+    }
+   ],
+   "results": [
+    "Li وNa وK: فلزات قلوية.",
+    "Be وMg وCa: قلوية ترابية.",
+    "F وCl وBr: هالوجينات.",
+    "He وNe وAr: غازات خاملة."
+   ],
+   "conclusion": "عناصر الزمرة الواحدة تتشابه في الخواص وتسمى عائلة (ص52).",
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "الغازات الخاملة تقع في الزمرة:",
+     "opts": [
+      "الثامنة",
+      "السابعة",
+      "الأولى",
+      "الثانية"
+     ],
+     "a": 0,
+     "why": "ص66.",
+     "p": 66
+    }
+   ]
+  },
+  {
+   "id": "percent",
+   "kind": "tool",
+   "icon": "flask",
+   "scene": "guided",
+   "title": "أداة: النسب المئوية للأصناف",
+   "pageLabel": "ص 68",
+   "goal": "أن أحسب النسب المئوية للفلزات واللافلزات وأشباه الفلزات.",
+   "materials": [
+    "حاسبة"
+   ],
+   "how": "اضغط الزر ثم اختر الناتج.",
+   "steps": [
+    {
+     "id": "s1",
+     "text": "اعرض معادلة نسبة الفلزات."
+    },
+    {
+     "id": "s2",
+     "text": "أجب: ما النسبة المئوية لـالفلزات؟"
+    },
+    {
+     "id": "s3",
+     "text": "اعرض معادلة نسبة اللافلزات."
+    },
+    {
+     "id": "s4",
+     "text": "أجب: ما النسبة المئوية لـاللافلزات؟"
+    },
+    {
+     "id": "s5",
+     "text": "اعرض معادلة نسبة أشباه الفلزات."
+    },
+    {
+     "id": "s6",
+     "text": "أجب: ما النسبة المئوية لـأشباه الفلزات؟"
+    }
+   ],
+   "results": [
+    "**الفلزات:** 78.8٪",
+    "**اللافلزات:** 14.4٪",
+    "**أشباه الفلزات:** 6.8٪"
+   ],
+   "conclusion": "أغلب العناصر فلزات (ص68).",
+   "quiz": [
+    {
+     "type": "mcq",
+     "q": "الصنف الأكثر عدداً:",
+     "opts": [
+      "الفلزات",
+      "اللافلزات",
+      "أشباه الفلزات",
+      "الغازات"
+     ],
+     "a": 0,
+     "why": "ص68.",
+     "p": 68
+    }
+   ],
+   "teacherNote": "الكتاب يستعمل 17 و8 في المعادلات رغم أن النص يقول 18 و7؛ اعتُمدت قيم الكتاب ويُراجَع الأمر.",
+   "stages": [
+    {
+     "step": "s1",
+     "act": "اعرض المعادلة",
+     "html": "<div style=\"font-size:1.5em;font-weight:800;padding:18px;line-height:2;direction:rtl\">النسبة المئوية لـالفلزات<br><span style=\"direction:ltr;display:inline-block\">93 ÷ 118 × 100</span></div>",
+     "cap": "الفلزات"
+    },
+    {
+     "step": "s3",
+     "act": "اعرض المعادلة",
+     "html": "<div style=\"font-size:1.5em;font-weight:800;padding:18px;line-height:2;direction:rtl\">النسبة المئوية لـاللافلزات<br><span style=\"direction:ltr;display:inline-block\">17 ÷ 118 × 100</span></div>",
+     "cap": "اللافلزات"
+    },
+    {
+     "step": "s5",
+     "act": "اعرض المعادلة",
+     "html": "<div style=\"font-size:1.5em;font-weight:800;padding:18px;line-height:2;direction:rtl\">النسبة المئوية لـأشباه الفلزات<br><span style=\"direction:ltr;display:inline-block\">8 ÷ 118 × 100</span></div>",
+     "cap": "أشباه الفلزات"
+    }
+   ],
+   "asks": {
+    "s2": {
+     "title": "النسبة المئوية لـالفلزات:",
+     "opts": [
+      "78.8٪",
+      "21.2٪",
+      "93٪",
+      "50٪"
+     ],
+     "ok": 0,
+     "wrong": "طبّق المعادلة: العدد ÷ 118 × 100."
+    },
+    "s4": {
+     "title": "النسبة المئوية لـاللافلزات:",
+     "opts": [
+      "14.4٪",
+      "17٪",
+      "85.6٪",
+      "1.4٪"
+     ],
+     "ok": 0,
+     "wrong": "طبّق المعادلة: العدد ÷ 118 × 100."
+    },
+    "s6": {
+     "title": "النسبة المئوية لـأشباه الفلزات:",
+     "opts": [
+      "6.8٪",
+      "8٪",
+      "93.2٪",
+      "0.68٪"
+     ],
+     "ok": 0,
+     "wrong": "طبّق المعادلة: العدد ÷ 118 × 100."
+    }
+   }
+  }
+ ]
+}
