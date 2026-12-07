@@ -327,3 +327,12 @@ ul.pts li{margin:3px 0}
 .gsteps li>div{flex:1;min-width:0}.gsteps p{margin:6px 0 0;line-height:1.7}
 .ill{width:100%;max-width:300px;height:auto;display:block;border-radius:14px}
 body.pdf-gen .installcard,body.pdf-gen .offbar,body.pdf-gen .updbar{display:none!important}
+
+/* ===== الصف الأول: أربعة كتب (اثنان فوق واثنان تحت) ===== */
+.shelf.two{grid-template-columns:repeat(2,1fr);gap:22px 16px;max-width:460px}
+.shelf.two .book .cover{aspect-ratio:5/4;padding:12px 10px 10px;border-radius:16px 6px 6px 16px}
+.shelf.two .book .bk-ic svg{width:34%;max-width:70px}
+.shelf.two .bk-name{font-size:1em;font-weight:800;line-height:1.35;text-align:center}
+@media(min-width:700px){.shelf.two{gap:24px 22px;max-width:520px}.shelf.two .bk-name{font-size:1.02em}}
+.ebook{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ebook .btn{white-space:nowrap}

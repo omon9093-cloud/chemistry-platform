@@ -1,7 +1,7 @@
 {
  "name": "الكيمياء التفاعلية",
  "tagline": "تعلّم، جرّب، اختبر نفسك",
- "version": "2.0.0",
+ "version": "3.0.1",
  "passScore": 60,
  "labDisclaimer": "هذه تجارب افتراضية للتعلّم. تنفيذ التجارب الحقيقية يحتاج إلى إشراف المدرس والالتزام بتعليمات السلامة المختبرية.",
  "encouragement": {
@@ -98,12 +98,17 @@
  "stats": {
   "enabled": true,
   "provider": "supabase",
-"url": "https://ecoajutzfswpzfdxnyak.supabase.co",
-"anonKey": "sb_publishable_35uND45VA0mRB2atGm2Eaw_xSkv_L_h",
-"refreshSeconds": 60,
-"recordLocal": false,  "label": {
+  "url": "https://ecoajutzfswpzfdxnyak.supabase.co",
+  "anonKey": "sb_publishable_35uND45VA0mRB2atGm2Eaw_xSkv_L_h",
+  "refreshSeconds": 60,
+  "recordLocal": false,
+  "label": {
    "total": "إجمالي الزوار",
    "today": "زوار اليوم"
   }
+ },
+ "books": {
+  "allowDownload": false,
+  "note": "الكتب من منشورات وزارة التربية العراقية. التحميل مغلق افتراضياً؛ غيّر allowDownload إلى true بعد التأكد من جواز التوزيع."
  }
 }
