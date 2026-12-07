@@ -98,11 +98,10 @@
  "stats": {
   "enabled": true,
   "provider": "supabase",
-  "url": "",
-  "anonKey": "",
-  "refreshSeconds": 60,
-  "recordLocal": false,
-  "label": {
+"url": "https://ecoajutzfswpzfdxnyak.supabase.co",
+"anonKey": "sb_publishable_35uND45VA0mRB2atGm2Eaw_xSkv_L_h",
+"refreshSeconds": 60,
+"recordLocal": false,  "label": {
    "total": "إجمالي الزوار",
    "today": "زوار اليوم"
   }
