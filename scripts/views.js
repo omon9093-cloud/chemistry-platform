@@ -91,6 +91,7 @@ V.chapter=async function(stageId,subjId,chapId){
       ${T('book','الشرح والتلخيص',`${C.ar(nTop)} مواضيع، حل أسئلة الكتاب، اختبار إلكتروني، مراجعة سريعة وقاموس`,'learn')}
       ${T('pdf','امتحانات الفصل PDF',`${C.ar(b.exams.models.length)} نماذج امتحانية مع الإجابات النموذجية`,'exams')}
       ${T('flask','المختبر التفاعلي',`${C.ar(b.labs.length)} أنشطة وأدوات تفاعلية تنفّذ خطواتها بنفسك`,'lab')}
+      ${ctx.chap.minq?T('question','الأسئلة الوزارية','أسئلة وزارية مبوّبة بأنواعها مع الإجابات من الكتاب، بحث وتصفية وطباعة','min'):''}
     </div>
     <div class="sec-title">${C.icon('bolt',22)} وصول سريع</div>
     <div class="subgrid">
@@ -178,11 +179,11 @@ V.qa=async function(stageId,subjId,chapId){
   const ctx=C.ctx(stageId,subjId,chapId); if(!ctx||!ctx.chap) return V.notfound(); C.setTheme(ctx.chap); const b=await C.bundle(ctx);
   const grp=g=>`<div class="bgroup" style="margin-bottom:22px"><h3><span>${g.title}</span><span class="pagebadge">ص ${C.ar(g.pages)}</span></h3>${g.note?`<p class="muted" style="font-size:.88em">${C.t(g.note)}</p>`:''}
     ${g.items.map(it=>`<div class="bq"><div><span class="qn">${C.t(it.n)}</span><span style="font-weight:800">${C.t(it.q)}</span></div>${it.fig?`<div class="figure" style="margin-top:8px">${C.fig.make(it.fig)}</div>`:''}
-    ${(it.parts||[]).map(p=>`<div class="sub"><span class="qtxt">${C.t(p.n)} ${C.t(p.q)}</span>${p.fig?`<div class="figure" style="margin-top:6px">${C.fig.make(p.fig)}</div>`:''}<br><button class="btn soft small toggle" data-tg>${C.icon('eye',16)} أظهر الإجابة</button><div class="ans hidden">${C.t(p.a)}${p.fig2?`<div class="figure" style="margin-top:6px;background:transparent">${C.fig.make(p.fig2)}</div>`:''}${p.note?`<div class="box note"><span class="tag">توضيح المصدر</span>${C.t(p.note)}</div>`:''}${p.src?`<div class="muted" style="font-size:.8em;margin-top:4px">${C.t(p.src)}</div>`:''}</div></div>`).join('')}
+    ${(it.parts||[]).map(p=>`<div class="sub"><span class="qtxt">${C.t(p.n)} ${C.t(p.q)}</span>${p.fig?`<div class="figure" style="margin-top:6px">${C.fig.make(p.fig)}</div>`:''}<br><button class="btn soft small toggle" data-tg>${C.icon('eye',16)} أظهر الإجابة</button><div class="ans hidden">${C.t(p.a)}${p.fig2?`<div class="figure" style="margin-top:6px;background:transparent">${C.fig.make(p.fig2)}</div>`:''}${p.src?`<div class="muted" style="font-size:.8em;margin-top:4px">${C.t(p.src)}</div>`:''}</div></div>`).join('')}
     ${it.note&&!it.a?`<button class="btn soft small toggle" data-tg style="margin-top:8px">${C.icon('eye',16)} أظهر الإجابة</button><div class="ans hidden">${C.t(it.note)}</div>`:''}
-    ${it.a?`<button class="btn soft small toggle" data-tg style="margin-top:8px">${C.icon('eye',16)} أظهر الإجابة</button><div class="ans hidden">${C.t(it.a)}${it.fig2?`<div class="figure" style="margin-top:6px;background:transparent">${C.fig.make(it.fig2)}</div>`:''}${it.note?`<div class="box note"><span class="tag">توضيح المصدر</span>${C.t(it.note)}</div>`:''}${it.src?`<div class="muted" style="font-size:.8em;margin-top:4px">${C.t(it.src)}</div>`:''}</div>`:''}</div>`).join('')}</div>`;
+    ${it.a?`<button class="btn soft small toggle" data-tg style="margin-top:8px">${C.icon('eye',16)} أظهر الإجابة</button><div class="ans hidden">${C.t(it.a)}${it.fig2?`<div class="figure" style="margin-top:6px;background:transparent">${C.fig.make(it.fig2)}</div>`:''}${it.src?`<div class="muted" style="font-size:.8em;margin-top:4px">${C.t(it.src)}</div>`:''}</div>`:''}</div>`).join('')}</div>`;
   page({title:'حل أسئلة الكتاب',back:chapHref(ctx),crumbs:chapCrumbs(ctx,'حل الأسئلة'),body:`${learnTabs(ctx,'qa')}
-    <div class="card row" style="margin-bottom:14px;flex-wrap:wrap"><span class="grow muted">أسئلة الكتاب بترقيمها الأصلي وإجاباتها المستندة إلى الكتاب، مع تمييز الاستنتاجات والتنبيهات.</span><button class="btn small ghost" id="sh">إظهار كل الإجابات</button><button class="btn small gray" id="hd">إخفاء الكل</button></div>${b.bookq.map(grp).join('')}`});
+    <div class="card row" style="margin-bottom:14px;flex-wrap:wrap"><span class="grow muted">أسئلة الكتاب بترقيمها الأصلي وإجاباتها النموذجية المستخرجة من الكتاب.</span><button class="btn small ghost" id="sh">إظهار كل الإجابات</button><button class="btn small gray" id="hd">إخفاء الكل</button></div>${b.bookq.map(grp).join('')}`});
   bindBlocks();
   $('#sh').onclick=()=>$$('.ans.hidden').forEach(a=>{ a.classList.remove('hidden'); });
   $('#hd').onclick=()=>$$('.bq .ans').forEach(a=>a.classList.add('hidden'));
@@ -297,5 +298,6 @@ V.settings=function(){ C.setTheme(null); const s=C.store.get().settings;
   $('#s-mk').onclick=()=>{ s.marker=!s.marker; st(); }; $('#s-sd').onclick=()=>{ s.sound=!s.sound; st(); };
   $('#s-rs').onclick=()=>{ if(confirm('هل تريد حذف كل تقدمك ونتائجك؟')){ C.store.reset(); C._b={}; C.toast('تمت إعادة الضبط','ok'); V.settings(); } };
 };
+C.ui={page,href,chapHref,chapCrumbs};
 V.notfound=function(){ C.setTheme(null); page({title:'غير موجود',back:'#/',body:`<div class="card center"><h2>الصفحة غير موجودة</h2><a class="btn" href="#/">العودة إلى الرئيسية</a></div>`}); };
 })();

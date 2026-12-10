@@ -23,7 +23,7 @@ async function route(){
     if(!subj){ const st=C.stages.stages.find(s=>s.id===stage); if(st&&st.subjects) return V.subject(stage,st.subjects[0].id); return V.notfound(); }
     if(!chap) return V.subject(stage,subj);
     if(!sec) return V.chapter(stage,subj,chap);
-    const map={learn:()=>V.learn(stage,subj,chap,sub),qa:()=>V.qa(stage,subj,chap),quiz:()=>V.quiz(stage,subj,chap),review:()=>V.review(stage,subj,chap),gloss:()=>V.gloss(stage,subj,chap),exams:()=>V.exams(stage,subj,chap,sub,sub2),lab:()=>V.lab(stage,subj,chap,sub)};
+    const map={learn:()=>V.learn(stage,subj,chap,sub),qa:()=>V.qa(stage,subj,chap),quiz:()=>V.quiz(stage,subj,chap),review:()=>V.review(stage,subj,chap),gloss:()=>V.gloss(stage,subj,chap),exams:()=>V.exams(stage,subj,chap,sub,sub2),lab:()=>V.lab(stage,subj,chap,sub),min:()=>V.min(stage,subj,chap,sub,sub2)};
     return map[sec]?map[sec]():V.notfound();
   }catch(e){ console.error(e); document.getElementById('app').innerHTML='<div class="wrap"><div class="card center"><h2>حدث خطأ</h2><p>'+C.esc(e.message)+'</p><a class="btn" href="#/">الرئيسية</a></div></div>'; }
 }
