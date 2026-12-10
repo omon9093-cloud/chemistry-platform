@@ -1,3 +1,4 @@
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400 800;font-display:swap;src:url('../fonts/cairo-ar-lat-var.woff') format('woff');}
 /* theme.css — الهوية البصرية المركزية: عدّل الألوان والخطوط من هنا فقط */
 :root{
   --font:'Cairo','Segoe UI','Noto Naskh Arabic','Noto Sans Arabic',Tahoma,'DejaVu Sans',sans-serif;

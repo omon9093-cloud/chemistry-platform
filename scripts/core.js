@@ -2,7 +2,7 @@
    لا يحتوي أي محتوى علمي. */
 (function(){
 'use strict';
-const C = window.Chem = {cfg:null, stages:null, cache:{}, labScenes:{}, ver:'3.0.0'};
+const C = window.Chem = {cfg:null, stages:null, cache:{}, labScenes:{}, ver:'3.1.0'};
 
 /* ---------- تحميل البيانات: fetch على الخادم، وملف .js مرافق عند فتح الملفات مباشرة (file://) ---------- */
 C.load = async function(path){

@@ -199,7 +199,153 @@
    "id": "m3",
    "name": "الصف الثالث المتوسط",
    "short": "الثالث المتوسط",
-   "status": "soon"
+   "status": "active",
+   "subjects": [
+    {
+     "id": "chem",
+     "name": "الكيمياء",
+     "book": "كتاب الكيمياء للصف الثالث المتوسط (وزارة التربية، جمهورية العراق)",
+     "bookFile": "",
+     "units": [],
+     "chapters": [
+      {
+       "id": "ch1",
+       "num": 1,
+       "unit": 1,
+       "name": "التركيب الذري للمادة",
+       "pages": [
+        14,
+        40
+       ],
+       "theme": "teal",
+       "icon": "atom",
+       "status": "ready",
+       "path": "data/m3/chem/ch1/",
+       "minq": true
+      },
+      {
+       "id": "ch2",
+       "num": 2,
+       "unit": 1,
+       "name": "الزمرتان الأولى والثانية IA وIIA",
+       "pages": [
+        41,
+        53
+       ],
+       "theme": "violet",
+       "icon": "crystal",
+       "status": "ready",
+       "path": "data/m3/chem/ch2/",
+       "minq": true
+      },
+      {
+       "id": "ch3",
+       "num": 3,
+       "unit": 1,
+       "name": "الزمرة الثالثة IIIA",
+       "pages": [
+        54,
+        64
+       ],
+       "theme": "orange",
+       "icon": "ptable",
+       "status": "ready",
+       "path": "data/m3/chem/ch3/",
+       "minq": true
+      },
+      {
+       "id": "ch4",
+       "num": 4,
+       "unit": 1,
+       "name": "المحاليل والتعبير عن التركيز",
+       "pages": [
+        65,
+        77
+       ],
+       "theme": "blue",
+       "icon": "beaker",
+       "status": "ready",
+       "path": "data/m3/chem/ch4/",
+       "minq": true
+      },
+      {
+       "id": "ch5",
+       "num": 5,
+       "unit": 1,
+       "name": "الزمرة الرابعة IVA",
+       "pages": [
+        78,
+        89
+       ],
+       "theme": "coral",
+       "icon": "molecule",
+       "status": "ready",
+       "path": "data/m3/chem/ch5/",
+       "minq": true
+      },
+      {
+       "id": "ch6",
+       "num": 6,
+       "unit": 1,
+       "name": "مدخل في الكيمياء العضوية",
+       "pages": [
+        90,
+        102
+       ],
+       "theme": "green",
+       "icon": "flask",
+       "status": "ready",
+       "path": "data/m3/chem/ch6/",
+       "minq": true
+      },
+      {
+       "id": "ch7",
+       "num": 7,
+       "unit": 1,
+       "name": "الزمرة الخامسة VA",
+       "pages": [
+        103,
+        120
+       ],
+       "theme": "teal",
+       "icon": "reaction",
+       "status": "ready",
+       "path": "data/m3/chem/ch7/",
+       "minq": true
+      },
+      {
+       "id": "ch8",
+       "num": 8,
+       "unit": 1,
+       "name": "الزمرة السادسة VIA",
+       "pages": [
+        121,
+        134
+       ],
+       "theme": "violet",
+       "icon": "bolt",
+       "status": "ready",
+       "path": "data/m3/chem/ch8/",
+       "minq": true
+      },
+      {
+       "id": "ch9",
+       "num": 9,
+       "unit": 1,
+       "name": "الزمرة السابعة VIIA",
+       "pages": [
+        135,
+        152
+       ],
+       "theme": "orange",
+       "icon": "ph",
+       "status": "ready",
+       "path": "data/m3/chem/ch9/",
+       "minq": true
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "s4",

@@ -3,13 +3,16 @@
 'use strict';
 const C=window.Chem, kit=C.kit, $=C.$, S=C.labScenes;
 const SUBS='₀₁₂₃₄₅₆₇₈₉', sub=s=>s.replace(/(\d)/g,d=>SUBS[+d]);
-const count=(m)=>{ const r={}; (m.match(/[A-Z][a-z]?\d*/g)||[]).forEach(t=>{ const e=t.match(/[A-Z][a-z]?/)[0]; r[e]=(r[e]||0)+(+(t.slice(e.length)||1)); }); return r; };
+const count=(m)=>{ const r={}; const P=(str,mul)=>{ const re=/\(([^()]*)\)(\d*)|([A-Z][a-z]?)(\d*)/g; let x; while((x=re.exec(str))){ if(x[1]!==undefined) P(x[1],mul*(+(x[2]||1))); else r[x[3]]=(r[x[3]]||0)+mul*(+(x[4]||1)); } }; P(m,1); return r; };
 /* موازنة المعادلات: lab.cfg.eqs=[{L:[..],R:[..],sol:[..]}] */
+const _balanceM2=S.balance; /* مشهد موازنة الصف الثاني (ص44–46) يبقى لمختبرات بلا cfg */
 S.balance=function(stage,api,lab){
+  if(!(lab&&lab.cfg&&lab.cfg.eqs)&&_balanceM2) return _balanceM2(stage,api,lab);
   const E=lab.cfg.eqs; const wrap=document.createElement('div'); wrap.style.cssText='background:#f8fafc;border-radius:14px;padding:10px;text-align:center';
   stage.appendChild(wrap); let ei=-1, co=[];
   const draw=()=>{ const cu=api.cur(); const k=cu?+cu.slice(1)-1:E.length; if(k>=E.length){ wrap.innerHTML='<div style="font-weight:800;padding:30px">أحسنت! وازنت جميع المعادلات ✓</div>'; return; }
-    if(k!==ei){ ei=k; co=E[k].L.concat(E[k].R).map(()=>1); }
+    if(k!==ei){ ei=k; co=E[k].L.concat(E[k].R).map(()=>1);
+      if(E[k].sol.every(c=>c===1)){ const kk=k; setTimeout(()=>{ if(ei===kk&&api.cur()==='s'+(kk+1)){ C.sfx('ok'); api.good('✓ هذه المعادلة موزونة أصلاً: كل المعاملات (1) وعدد كل ذرة متساوٍ في الطرفين'); api.complete('s'+(kk+1)); setTimeout(draw,700); } },2600); } }
     const e=E[k], all=e.L.concat(e.R), nL=e.L.length;
     const term=(m,i)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;margin:0 6px"><span style="direction:ltr;font-size:1.5em;font-weight:800">${co[i]>1?co[i]:''}${sub(m)}</span><span><button class="bm" data-i="${i}" data-d="-1" style="font-size:1.2em;width:34px;height:34px;border-radius:8px;border:2px solid #94a3b8;background:#fff">−</button> <button class="bm" data-i="${i}" data-d="1" style="font-size:1.2em;width:34px;height:34px;border-radius:8px;border:2px solid #f97316;background:#fff7ed">+</button></span></span>`;
     const lhs=e.L.map((m,i)=>term(m,i)).join('<b> + </b>'), rhs=e.R.map((m,i)=>term(m,nL+i)).join('<b> + </b>');

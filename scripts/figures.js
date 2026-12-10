@@ -402,6 +402,28 @@ F.eqn=function(o){ o=o||{}; const COL={H:['#93c5fd','#1d4ed8'],O:['#f87171','#99
   const arrow=`<line x1="${L.x+8}" y1="52" x2="${L.x+44}" y2="52" stroke="#ef4444" stroke-width="3"/><polygon points="${L.x+44},46 ${L.x+54},52 ${L.x+44},58" fill="#ef4444"/>`;
   return SV(W,112,L.g+arrow+R.g,o.alt||'معادلة كيميائية بالنماذج');
 };
+/* مخطط الأوربيتالات: rows=[["1s",2],["2s",2],["2p",4]] (اسم المستوى، عدد الإلكترونات) من الأقل طاقة إلى الأعلى؛ تُملأ فرادى أولاً (هوند) */
+F.orbs=function(o){
+  const NB={s:1,p:3,d:5,f:7}, rows=(o.rows||[]).slice(), rh=34, W=300, H=rows.length*rh+34+(o.arrow===false?0:6);
+  let g=''; if(o.arrow!==false) g+=`<line x1="22" y1="${H-14}" x2="22" y2="14" stroke="#0f172a" stroke-width="2.4"/><polygon points="16,18 22,6 28,18" fill="#0f172a"/>`+TX(22,H-2,'الطاقة','font-size="10" fill="#475569"');
+  rows.forEach((r,i)=>{ const y=H-18-(i+1)*rh+6, n=NB[r[0].slice(-1)]||1, e=r[1], sp=new Array(n).fill(0);
+    for(let k=0;k<e;k++) sp[k%n]++;
+    g+=TX(56,y+19,r[0],'font-size="13" font-weight="700" fill="#0f172a"');
+    for(let j=0;j<n;j++){ const x=76+j*28; g+=`<rect x="${x}" y="${y}" width="26" height="26" fill="#fff8d6" stroke="#b45309" stroke-width="1.4"/>`;
+      if(sp[j]===1) g+=TX(x+13,y+20,'↑','font-size="18" font-weight="700" fill="#dc2626"');
+      if(sp[j]===2) g+=TX(x+13,y+20,'↑↓','font-size="16" font-weight="700" fill="#dc2626"'); } });
+  return SV(W,H,g,o.alt||'مخطط توزيع الإلكترونات على الأوربيتالات');
+};
+/* رمز لويس: s=الرمز، e=عدد إلكترونات التكافؤ (الجهات: أعلى، يمين، أسفل، يسار؛ تُوزَّع فرادى أولاً ثم تُزدوج) */
+F.lewis=function(o){
+  const e=Math.max(0,Math.min(8,+o.e||0)), sym=o.s||'X', side=[0,0,0,0];
+  for(let i=0;i<e;i++) side[i%4]++;
+  const W=96,H=84,cx=W/2,cy=H/2+4; let g='';
+  const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.4" fill="#e11d48"/>`;
+  const put=(k,n)=>{ for(let j=0;j<n;j++){ const d=(j-(n-1)/2)*9; if(k===0) g+=dot(cx+d,cy-26); if(k===2) g+=dot(cx+d,cy+22); if(k===1) g+=dot(cx+28,cy-2+d); if(k===3) g+=dot(cx-28,cy-2+d); } };
+  side.forEach((n,k)=>put(k,n));
+  return SV(W,H,`<text x="${cx}" y="${cy+8}" text-anchor="middle" font-family="Cambria,Times New Roman,serif" font-size="26" font-weight="700" fill="#0f172a">${C.esc(sym)}</text>`+g,o.alt||('رمز لويس للعنصر '+sym+' — '+e+' إلكترونات تكافؤ'));
+};
 F.make=function(s){
   const P=s.args||{};
   switch(s.name){
@@ -409,6 +431,8 @@ F.make=function(s){
     case 'ionic': return F.ionic(P);
     case 'covalent': return F.covalent(P.mol,{alt:s.alt,scale:P.scale}) ;
     case 'notation': return F.notation();
+    case 'lewis': return F.lewis(P);
+    case 'orbs': return F.orbs(Object.assign({alt:s.alt},P));
     case 'eqn': return F.eqn(Object.assign({alt:s.alt},P));
     case 'ptable': return F.ptable(Object.assign({alt:s.alt},P));
     case 'bohr': return F.atomsRow({items:[P],alt:s.alt});

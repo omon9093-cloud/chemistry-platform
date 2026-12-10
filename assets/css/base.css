@@ -336,3 +336,14 @@ body.pdf-gen .installcard,body.pdf-gen .offbar,body.pdf-gen .updbar{display:none
 @media(min-width:700px){.shelf.two{gap:24px 22px;max-width:520px}.shelf.two .bk-name{font-size:1.02em}}
 .ebook{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 .ebook .btn{white-space:nowrap}
+
+/* ===== الأسئلة الوزارية (الصف الثالث) ===== */
+.mq-bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.mq-bar input[type=search],.mq-bar select{padding:9px 12px;border:1.5px solid var(--line,#d6dde5);border-radius:12px;font:inherit;background:#fff;min-width:0}.mq-bar input[type=search]{flex:1 1 220px}.mq-chk{display:flex;align-items:center;gap:6px;font-size:.92em}
+.mq-counts{font-size:.9em;margin:6px 0 10px;line-height:2}
+.mq-card{background:#fff;border:1.5px solid var(--c-soft,#e2e8f0);border-radius:16px;padding:12px 14px;margin:10px 0}.mq-card header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.mq-n{background:var(--c,#0d9488);color:#fff;border-radius:50%;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.9em}
+.mq-tag{background:var(--c-soft,#e6f4f1);color:var(--c-dark,#0f766e);border-radius:999px;padding:2px 10px;font-size:.8em;display:inline-block}.mq-tag.y{background:#fff7e0;color:#8a5a00}.mq-tag.rep{background:#e8f0ff;color:#1d4ed8}.mq-tag.warn{background:#ffe8e8;color:#b91c1c}
+.mq-q{font-size:1.02em;line-height:1.9}.mq-meta{font-size:.78em;color:#64748b;margin:6px 0}.mq-ans{background:var(--c-soft,#f0fdfa);border-radius:12px;padding:8px 12px;margin:8px 0;line-height:1.9}.mq-ans[hidden]{display:none}.mq-fig svg{max-width:100%;height:auto}
+.mq-rev{margin:14px 0;padding:8px 12px;border:1.5px dashed #f59e0b;border-radius:12px}.mq-p{margin:6px 0;line-height:1.9}.mq-pa{margin:2px 14px;color:#0f5132;font-size:.95em}
+#mq-printdoc{display:none}
+@media print{body.print-mq>*:not(#mq-printdoc){display:none!important}body.print-mq #mq-printdoc{display:block!important;direction:rtl;padding:0}}
